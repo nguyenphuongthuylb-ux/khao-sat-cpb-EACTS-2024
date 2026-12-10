@@ -1,0 +1,4009 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Khảo sát Thực hành Tuần hoàn Ngoài cơ thể (CPB) — EACTS/EACTAIC/EBCP 2024</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Fonts (Vietnamese-complete first) */
+      --font-headline: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-body: 'Be Vietnam Pro', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .survey-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: color-mix(in srgb, var(--data-3) 14%, var(--background));
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title-en {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+
+    .lede {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Key figures row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-caption {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+    .kpi-caption.is-ok { color: var(--secondary); font-weight: 600; }
+    .kpi-caption.is-alert { color: var(--error); font-weight: 600; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-ok { background: var(--tertiary); }
+
+    /* Workspace 2-column layout */
+    .survey-workspace {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .survey-sidebar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sidebar-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-container-low);
+    }
+
+    .nav-item[aria-current="step"] {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .nav-item-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .nav-item-code {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    .nav-item-label {
+      font-size: 0.875rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .nav-badge {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-badge.is-done {
+      background: color-mix(in srgb, var(--tertiary) 15%, var(--background));
+      color: var(--secondary);
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--outline-variant);
+      margin: var(--space-xs) 0;
+    }
+
+    .sidebar-tools {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    /* Mobile section bar */
+    .mobile-nav-bar {
+      display: none;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      gap: var(--space-sm);
+    }
+
+    .mobile-pills {
+      display: flex;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+
+    .mobile-pill {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mobile-pill[aria-current="step"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main content area */
+    .survey-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-banner {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .section-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      min-height: 44px;
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .q-card.is-answered {
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+
+    .q-card.is-na {
+      opacity: 0.72;
+      background: var(--surface-container-low);
+    }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .q-ref {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .q-multi-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .q-note-box {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-primary-container);
+      line-height: 1.5;
+    }
+
+    /* Option controls */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-row:hover {
+      background: var(--surface-container-low);
+    }
+
+    .option-row.is-selected {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .option-row input[type="radio"],
+    .option-row input[type="checkbox"] {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .option-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .option-label {
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Form inputs with always-visible labels */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--on-surface);
+    }
+
+    .text-input,
+    .number-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus,
+    .number-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .textarea-input {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .other-inline-wrap {
+      margin-top: var(--space-xs);
+    }
+
+    /* Matrix table */
+    .matrix-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      background: var(--background);
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .matrix-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--on-surface);
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+      text-align: left;
+      font-weight: 500;
+      width: 44%;
+    }
+
+    .matrix-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-radio-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .matrix-radio-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Sub-question blocks inside multi-part questions */
+    .subq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .subq-block {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .subq-block:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .subq-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Question footer note toggle */
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) 0;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .link-btn:hover {
+      color: var(--primary-hover);
+      text-decoration-thickness: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .section-pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Intro / Cover letter styles */
+    .intro-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .intro-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .letter-box {
+      background: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .letter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .report-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .class-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .class-box.is-iia {
+      border-left-color: var(--primary);
+    }
+
+    /* Summary & Alignment Chart */
+    .chart-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chart-container {
+      width: 100%;
+      min-height: 290px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .summary-table thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .summary-table td.num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unanswered-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .jump-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .jump-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .inline-toast {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+    }
+    .inline-toast.is-visible {
+      display: block;
+    }
+
+    .footer-ref {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 900px) {
+      .survey-workspace {
+        grid-template-columns: 1fr;
+      }
+      .survey-sidebar {
+        display: none;
+      }
+      .mobile-nav-bar {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .survey-header,
+      .q-card,
+      .intro-card,
+      .section-banner,
+      .chart-card {
+        padding: var(--space-md);
+      }
+      aside { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: var(--background); }
+      .survey-sidebar, .mobile-nav-bar, .header-actions, .section-pager, .filter-bar, .q-footer {
+        display: none !important;
+      }
+      .survey-workspace { grid-template-columns: 1fr; }
+      .q-card, .survey-header, .chart-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="page-grid">
+      <header class="survey-header">
+        <div class="header-top-row">
+          <div class="chip" data-status="info">
+            <i data-lucide="heart-pulse" width="16" height="16" aria-hidden="true"></i>
+            <span>Khảo sát Chuyên môn Toàn quốc · EACTS / EACTAIC / EBCP 2024</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" onclick="jumpToSection('summary')">
+              <i data-lucide="bar-chart-3" width="16" height="16" aria-hidden="true"></i>
+              <span>Xem tổng hợp</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="exportCSV()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              <span>Xuất CSV</span>
+            </button>
+          </div>
+        </div>
+        <h1 class="title">Khảo sát Thực hành Tuần hoàn Ngoài cơ thể (CPB) và Mức độ phù hợp với Khuyến cáo EACTS/EACTAIC/EBCP 2024</h1>
+        <p class="title-en">Survey of Cardiopulmonary Bypass Practice and Alignment with the 2024 EACTS/EACTAIC/EBCP Guidelines</p>
+        <p class="lede">Bộ câu hỏi chuẩn hóa dành cho Bác sĩ, Kỹ thuật viên vận hành máy tim phổi nhân tạo, Bác sĩ Gây mê hồi sức và Phẫu thuật viên tim mạch nhằm phản ánh thực tế lâm sàng và đối chiếu mức độ tương đồng với các khuyến cáo Class I &amp; Class IIa.</p>
+      </header>
+
+      <section class="kpi-grid" aria-label="Tóm tắt trạng thái khảo sát">
+        <div class="status-card" id="kpi-progress-card">
+          <span class="kpi-label">Tiến độ hoàn thành</span>
+          <span class="kpi-value" id="kpi-progress-val">0 / 0</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-progress-bar" style="width: 0%"></div>
+          </div>
+          <span class="kpi-caption" id="kpi-progress-cap">Bắt đầu từ Mục V &amp; Phần X</span>
+        </div>
+
+        <div class="status-card" id="kpi-center-card">
+          <span class="kpi-label">Trung tâm / Khoa tham gia</span>
+          <span class="kpi-value" id="kpi-center-val" style="font-size: 1.1rem;">Chưa khai báo</span>
+          <span class="kpi-caption" id="kpi-center-cap">Vui lòng điền thông tin tại Phần X</span>
+        </div>
+
+        <div class="status-card" id="kpi-align-card">
+          <span class="kpi-label">Tương đồng EACTS 2024 (Phần A–F)</span>
+          <span class="kpi-value" id="kpi-align-val">—</span>
+          <span class="kpi-caption" id="kpi-align-cap">Tính trên các mục đã trả lời</span>
+        </div>
+
+        <div class="status-card" data-status="ok" id="kpi-save-card">
+          <span class="kpi-label">Lưu trữ &amp; Bảo mật</span>
+          <span class="kpi-value" id="kpi-save-val" style="font-size: 1.1rem;">Sẵn sàng</span>
+          <span class="kpi-caption is-ok" id="kpi-save-cap">Tự động lưu trên phiên làm việc</span>
+        </div>
+      </section>
+
+      <div id="export-toast" class="inline-toast" role="status" aria-live="polite"></div>
+
+      <nav class="mobile-nav-bar" aria-label="Điều hướng các phần khảo sát (di động)">
+        <div class="mobile-pills" id="mobile-nav-pills"></div>
+      </nav>
+
+      <div class="survey-workspace">
+        <aside class="survey-sidebar" aria-label="Mục lục bộ câu hỏi">
+          <h2 class="sidebar-title">Cấu trúc Bộ câu hỏi</h2>
+          <div class="nav-list" id="sidebar-nav-list"></div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-tools">
+            <button type="button" class="btn btn-secondary" onclick="exportJSON()">
+              <i data-lucide="file-code-2" width="16" height="16" aria-hidden="true"></i>
+              <span>Sao lưu JSON</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="printSurvey()">
+              <i data-lucide="printer" width="16" height="16" aria-hidden="true"></i>
+              <span>In / Lưu PDF</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="sidebar-reset-btn" onclick="handleResetSurvey(this)">
+              <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+              <span>Làm lại khảo sát</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="survey-main" id="survey-main-content"></div>
+      </div>
+
+      <footer class="footer-ref">
+        <strong>Tài liệu tham khảo chính:</strong>
+        <span>Wahba A, Kunst G, De Somer F, et al. 2024 EACTS/EACTAIC/EBCP Guidelines on cardiopulmonary bypass in adult cardiac surgery. <em>European Journal of Cardio-Thoracic Surgery</em>. 2025;67(2):ezae354. doi:10.1093/ejcts/ezae354.</span>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // FULL QUESTIONNAIRE DATA (100% Grounded in Source Document)
+    // =========================================================================
+    const SURVEY_SECTIONS = [
+      {
+        id: 'intro',
+        code: 'Mở đầu',
+        shortTitle: 'Thư ngỏ & Đồng thuận',
+        title: 'Thư ngỏ, Giới thiệu & Đồng thuận Tham gia',
+        subtitle: 'Introduction, Survey Objectives, Methodology & Informed Consent',
+        description: 'Đọc thông tin giới thiệu và hoàn tất mục V (Xác nhận đủ điều kiện và Đồng thuận tham gia) trước khi điền các phần chuyên môn.'
+      },
+      {
+        id: 'X',
+        code: 'Phần X',
+        shortTitle: 'Thông tin chung',
+        title: 'PHẦN X – THÔNG TIN CHUNG CỦA CÁN BỘ Y TẾ VÀ TRUNG TÂM / KHOA',
+        subtitle: 'SECTION X – HEALTHCARE PROFESSIONALS AND CENTRE CHARACTERISTICS',
+        description: 'Gồm 12 mục khảo sát thông tin nhân sự, quy mô giường bệnh, phòng mổ, trang thiết bị, khối lượng phẫu thuật năm 2025 và các khó khăn ưu tiên.'
+      },
+      {
+        id: 'A',
+        code: 'Phần A',
+        shortTitle: 'Chất lượng & An toàn',
+        title: 'PHẦN A – QUẢN LÝ CHẤT LƯỢNG VÀ VĂN HÓA AN TOÀN',
+        subtitle: 'SECTION A – QUALITY MANAGEMENT AND SAFETY CULTURE',
+        description: '15 câu hỏi về đào tạo chuẩn hóa, chứng chỉ CME/CPD, huấn luyện mô phỏng, bảng kiểm an toàn, giao tiếp vòng kín và báo cáo sự cố CPB.'
+      },
+      {
+        id: 'B',
+        code: 'Phần B',
+        shortTitle: 'Phần cứng máy CPB',
+        title: 'PHẦN B – PHẦN CỨNG MÁY TIM PHỔI NHÂN TẠO',
+        subtitle: 'SECTION B – HEART-LUNG MACHINE HARDWARE',
+        description: '16 câu hỏi về cảm biến áp lực/bọt khí/mực máu, thiết bị dự phòng, bảo trì, cấp khí, thu gom khí mê, kiểm soát HCU và ghi nhận dữ liệu tự động.'
+      },
+      {
+        id: 'C',
+        code: 'Phần C',
+        shortTitle: 'Vật tư tiêu hao',
+        title: 'PHẦN C – VẬT TƯ TIÊU HAO TRONG CPB',
+        subtitle: 'SECTION C – CPB DISPOSABLES',
+        description: '10 câu hỏi về chọn cannula, siêu âm Epiaortic, kiểm soát hút phẫu trường, màng oxy hóa, bơm ly tâm, phủ tương thích sinh học và chất làm dẻo TOTM.'
+      },
+      {
+        id: 'D',
+        code: 'Phần D',
+        shortTitle: 'Theo dõi & Bảo vệ cơ quan',
+        title: 'PHẦN D – THEO DÕI TRONG QUÁ TRÌNH CHẠY MÁY VÀ BẢO VỆ CƠ QUAN',
+        subtitle: 'SECTION D – MONITORING AND ORGAN PROTECTION IN CPB',
+        description: '15 câu hỏi về đo lưu lượng siêu âm, SvO2/HCT, khí máu, nhiệt độ đa vị trí, NIRS/BIS/PAC/TOE, RIPC, thuốc trước mổ, MUF và bảo vệ tim – não – thận.'
+      },
+      {
+        id: 'E',
+        code: 'Phần E',
+        shortTitle: 'Quy trình kỹ thuật CPB',
+        title: 'PHẦN E – QUY TRÌNH KỸ THUẬT TRONG CPB',
+        subtitle: 'SECTION E – PROCEDURES DURING CPB',
+        description: '14 câu hỏi về tối ưu mạch MiECC, dịch mồi/RAP, quản lý Heparin/Protamine, HIT, kiểm soát MAP/liệt mạch, lưu lượng bơm/DO2i, GDP, VAVD, truyền máu và gây mê.'
+      },
+      {
+        id: 'F',
+        code: 'Phần F',
+        shortTitle: 'Máu trung thất, Quai ĐMC & Cai máy',
+        title: 'PHẦN F – XỬ LÝ MÁU TRUNG THẤT, PHẪU THUẬT QUAI ĐỘNG MẠCH CHỦ VÀ CAI CPB',
+        subtitle: 'SECTION F – MEDIASTINAL BLOOD MANAGEMENT, AORTIC ARCH SURGERY - CPB WEANING',
+        description: '10 câu hỏi về xử trí LCOS, máu mất trung thất (SMB), sẵn sàng CPB/ECMO khẩn cấp, tưới máu phẫu thuật quai ĐMC, Alpha-stat, cai máy và xử lý máu tồn dư.'
+      },
+      {
+        id: 'summary',
+        code: 'Tổng hợp',
+        shortTitle: 'Báo cáo & Xuất dữ liệu',
+        title: 'Tổng hợp Kết quả & Đối chiếu Khuyến cáo EACTS 2024',
+        subtitle: 'Self-Assessment Summary & Survey Export',
+        description: 'Xem mức độ hoàn thành toàn bộ bộ câu hỏi, tỷ lệ tương đồng theo từng phần A–F, danh sách câu chưa trả lời và xuất file CSV/JSON.'
+      }
+    ];
+
+    const QUESTIONS = {
+      intro: [
+        {
+          id: 'V1',
+          num: `V.1`,
+          text: `Điều kiện tham gia: Anh/Chị hiện đang trực tiếp tham gia hoặc có hiểu biết thực tế về tuần hoàn ngoài cơ thể trong phẫu thuật tim người lớn tại Trung tâm/Khoa của mình không?`,
+          type: 'radio',
+          options: [
+            { value: 'yes', label: `Có / Yes` },
+            { value: 'no', label: `Không / No` }
+          ]
+        },
+        {
+          id: 'V2',
+          num: `V.2`,
+          text: `Đồng thuận tham gia: Tôi đã đọc kỹ phần giới thiệu, hiểu rõ mục đích nghiên cứu và tự nguyện đồng ý tham gia khảo sát này.`,
+          type: 'consent',
+          options: [
+            { value: 'agree', label: `Đồng ý / Agree` },
+            { value: 'disagree', label: `Không đồng ý / Do not agree` }
+          ],
+          signLabel: `Ký tên / Họ tên xác nhận đồng thuận`
+        }
+      ],
+
+      X: [
+        {
+          id: 'X1',
+          num: `Câu 1`,
+          text: `Thông tin người trả lời khảo sát`,
+          type: 'compound',
+          parts: [
+            { id: 'X1_1', label: `1.1. Họ và tên CBYT (tùy chọn, sẽ được mã hóa)`, type: 'text', placeholder: `Nhập họ và tên (không bắt buộc)` },
+            {
+              id: 'X1_2',
+              label: `1.2. Bằng cấp chuyên môn cao nhất`,
+              type: 'radio',
+              options: [
+                { value: 'bs', label: `Bác sĩ` },
+                { value: 'dd', label: `Điều dưỡng` },
+                { value: 'ktv', label: `Kỹ thuật viên` },
+                { value: 'other', label: `Khác`, hasOther: true }
+              ]
+            },
+            { id: 'X1_3', label: `1.3. Vai trò/chức danh chính trong nhóm phẫu thuật tim`, type: 'text', placeholder: `Ví dụ: Kỹ thuật viên chạy máy CPB, Bác sĩ Gây mê...` }
+          ]
+        },
+        {
+          id: 'X2',
+          num: `Câu 2`,
+          text: `Thông tin chung về Trung tâm Tim mạch / Khoa`,
+          type: 'compound',
+          parts: [
+            { id: 'X2_1', label: `2.1. Tên Trung tâm Tim mạch / Khoa`, type: 'text', placeholder: `Ví dụ: Trung tâm Tim mạch – Bệnh viện...` },
+            {
+              id: 'X2_2',
+              label: `2.2. Vùng miền`,
+              type: 'radio',
+              options: [
+                { value: 'bac', label: `Miền Bắc` },
+                { value: 'trung', label: `Miền Trung` },
+                { value: 'nam', label: `Miền Nam` }
+              ]
+            },
+            {
+              id: 'X2_3',
+              label: `2.3. Loại hình đơn vị`,
+              type: 'radio',
+              options: [
+                { value: 'cong', label: `Công lập` },
+                { value: 'tu', label: `Tư nhân` },
+                { value: 'other', label: `Khác`, hasOther: true }
+              ]
+            },
+            { id: 'X2_4', label: `2.4. Số năm Trung tâm/Khoa đã hoạt động phẫu thuật tim (năm)`, type: 'number', min: 0, max: 150, placeholder: `Số năm` }
+          ]
+        },
+        {
+          id: 'X3',
+          num: `Câu 3`,
+          text: `Quy mô giường bệnh và phòng mổ chuyên khoa Tim mạch`,
+          type: 'fields',
+          fields: [
+            { id: 'X3_beds_cardiac', label: `Quy mô giường bệnh dành riêng cho Ngoại Tim mạch (giường)`, min: 0 },
+            { id: 'X3_beds_icu', label: `Giường Hồi sức tim mạch (ICU) (giường)`, min: 0 },
+            { id: 'X3_or_count', label: `Số lượng phòng mổ dành cho Phẫu thuật Tim mạch (phòng)`, min: 0 }
+          ]
+        },
+        {
+          id: 'X4',
+          num: `Câu 4`,
+          text: `Nhân sự chuyên khoa hiện có tại đơn vị (điền số lượng cụ thể)`,
+          type: 'fields',
+          fields: [
+            { id: 'X4_surgeons', label: `Phẫu thuật viên tim mạch (người)`, min: 0 },
+            { id: 'X4_perfusionists', label: `Bác sĩ/KTV chạy máy CPB (người)`, min: 0 },
+            { id: 'X4_anesthetists', label: `Bác sĩ Gây mê hồi sức tim mạch (người)`, min: 0 },
+            { id: 'X4_icu_nurses', label: `Điều dưỡng Hồi sức sau mổ (ICU) (người)`, min: 0 }
+          ]
+        },
+        {
+          id: 'X5',
+          num: `Câu 5`,
+          text: `Khối lượng phẫu thuật tim hở năm 2025 tại đơn vị (điền số ca)`,
+          type: 'fields',
+          fields: [
+            { id: 'X5_total', label: `Tổng số ca phẫu thuật tim hở năm 2025 (ca)`, min: 0 },
+            { id: 'X5_adult', label: `Trong đó: Người lớn (ca)`, min: 0 },
+            { id: 'X5_pediatric', label: `Trong đó: Trẻ em (ca)`, min: 0 },
+            { id: 'X5_cabg', label: `Số lượng ca phẫu thuật bắc cầu động mạch vành (CABG) năm 2025 (ca)`, min: 0 }
+          ]
+        },
+        {
+          id: 'X6',
+          num: `Câu 6`,
+          text: `Thời điểm mua sắm máy tim phổi nhân tạo (CPB) gần đây nhất`,
+          note: `Chọn 1 đáp án`,
+          type: 'radio',
+          options: [
+            { value: '0_5', label: `Cách đây 0–5 năm` },
+            { value: '6_10', label: `Cách đây 6–10 năm` },
+            { value: 'over_10', label: `Cách đây trên 10 năm` },
+            { value: 'unknown', label: `Không rõ` }
+          ]
+        },
+        {
+          id: 'X7',
+          num: `Câu 7`,
+          text: `Hiện trạng trang thiết bị và cơ sở hạ tầng hỗ trợ CPB tại đơn vị`,
+          note: `Đánh dấu 1 ô cho mỗi hàng`,
+          type: 'matrix',
+          cols: [
+            { value: 'full', label: `Đã trang bị đầy đủ` },
+            { value: 'degraded', label: `Đã có nhưng xuống cấp / Thiếu thốn` },
+            { value: 'none', label: `Chưa trang bị` }
+          ],
+          rows: [
+            { id: 'X7_toe', label: `Siêu âm tim qua thực quản (TOE/TEE) trong mổ` },
+            { id: 'X7_mcs', label: `Thiết bị hỗ trợ tuần hoàn cơ học (ECMO / IABP)` },
+            { id: 'X7_neuro', label: `Hệ thống theo dõi thần kinh / huyết động sâu (NIRS, PiCCO...)` },
+            { id: 'X7_gdp', label: `Hệ thống theo dõi tưới máu định hướng mục tiêu (GDP)` }
+          ]
+        },
+        {
+          id: 'X8',
+          num: `Câu 8`,
+          text: `Tỷ lệ tử vong chung sau phẫu thuật tim (Overall Postoperative Mortality Rate) tại đơn vị năm 2025`,
+          type: 'mortality'
+        },
+        {
+          id: 'X9',
+          num: `Câu 9`,
+          ref: `Mục 3, Bảng 1`,
+          text: `Bộ phận CPB tại đơn vị có được đảm bảo đầy đủ nhân lực (đáp ứng nguyên tắc n+1 khi vận hành đồng thời nhiều phòng mổ hoặc có phương án dự phòng ngoài giờ), trang thiết bị và nguồn lực không?`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Có, đầy đủ` },
+            { value: 'insufficient', label: `Không đầy đủ, còn thiếu thốn` },
+            { value: 'other', label: `Khác`, hasOther: true }
+          ]
+        },
+        {
+          id: 'X10',
+          num: `Câu 10`,
+          text: `Đánh giá công suất hoạt động hiện tại của Phòng mổ và Giường hồi sức ICU tại đơn vị`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'X10_or',
+              label: `Phòng mổ tim mạch`,
+              type: 'radio',
+              options: [
+                { value: 'overload', label: `Bị quá tải` },
+                { value: 'adequate', label: `Đáp ứng vừa đủ` },
+                { value: 'low', label: `Công suất thấp` },
+                { value: 'other', label: `Khác`, hasOther: true }
+              ]
+            },
+            {
+              id: 'X10_icu',
+              label: `Giường hồi sức (ICU)`,
+              type: 'radio',
+              options: [
+                { value: 'overload', label: `Bị quá tải` },
+                { value: 'adequate', label: `Đáp ứng vừa đủ` },
+                { value: 'low', label: `Công suất thấp` },
+                { value: 'other', label: `Khác`, hasOther: true }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'X11',
+          num: `Câu 11`,
+          text: `Những khó khăn lớn nhất ảnh hưởng đến năng lực hoạt động của Trung tâm/Khoa hiện nay là gì?`,
+          multi: true,
+          type: 'checkbox',
+          options: [
+            { value: 'staff', label: `Thiếu nhân sự chuyên khoa sâu (Phẫu thuật viên, Bác sĩ Gây mê, KTV chạy máy CPB...)` },
+            { value: 'equipment', label: `Trang thiết bị chưa đồng bộ / Xuống cấp` },
+            { value: 'insurance_cost', label: `Giới hạn về danh mục thanh toán BHYT / Chi phí vật tư tiêu hao cao` },
+            { value: 'referral', label: `Thiếu sự phối hợp chuyển tuyến / Nguồn bệnh nhân hạn chế` },
+            { value: 'other', label: `Khác (vui lòng ghi rõ)`, hasOther: true }
+          ]
+        },
+        {
+          id: 'X12',
+          num: `Câu 12`,
+          text: `Nhu cầu ưu tiên phát triển của Trung tâm/Khoa trong thời gian tới là gì?`,
+          multi: true,
+          type: 'checkbox',
+          options: [
+            { value: 'mics', label: `Mở rộng quy trình phẫu thuật tim ít xâm lấn (MICS)` },
+            { value: 'training', label: `Đào tạo nâng cao trình độ chuyên môn sâu (Gây mê hồi sức / Chạy máy CPB)` },
+            { value: 'hybrid', label: `Đầu tư phòng mổ Hybrid / Can thiệp Tim mạch phối hợp` },
+            { value: 'tx_mcs', label: `Triển khai chương trình Ghép tim / Hỗ trợ tuần hoàn cơ học (MCS/ECMO)` },
+            { value: 'other', label: `Khác (vui lòng ghi rõ)`, hasOther: true }
+          ]
+        }
+      ],
+
+      A: [
+        {
+          id: 'A1',
+          num: `Câu 1`,
+          ref: `Mục 3, Bảng 1`,
+          text: `Nhân sự vận hành CPB tại đơn vị có trình độ đại học và hoàn thành chương trình đào tạo chính quy được cơ quan có thẩm quyền công nhận trước khi vận hành độc lập không?`,
+          type: 'radio',
+          options: [
+            { value: 'univ_cert', label: `Có trình độ đại học, được đào tạo chính quy và có chứng nhận/chứng chỉ hành nghề chuẩn hóa`, align: 'full' },
+            { value: 'univ_nocert', label: `Có trình độ đại học, được đào tạo chính quy nhưng chưa có hệ thống cấp chứng nhận chuẩn hóa`, align: 'partial' },
+            { value: 'other_health_ojt', label: `Có trình độ đại học chuyên ngành y tế khác, chủ yếu đào tạo tại chỗ (cầm tay chỉ việc)`, align: 'gap' },
+            { value: 'college_ojt', label: `Trình độ cao đẳng/trung cấp và đào tạo tại chỗ`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A2',
+          num: `Câu 2`,
+          ref: `Mục 3, Bảng 1`,
+          text: `Nhân sự chạy máy CPB tại đơn vị có trải qua kỳ thi sát hạch kiến thức – kỹ năng để cấp chứng chỉ và có cơ chế tái cấp/duy trì chứng chỉ dựa trên số ca lâm sàng tối thiểu hằng năm và đào tạo liên tục (CME/CPD) không?`,
+          type: 'radio',
+          options: [
+            { value: 'full_cme', label: `Có quy định về số lượng ca mổ tối thiểu và đào tạo liên tục (CME/CPD) và được tuân thủ đầy đủ`, align: 'full' },
+            { value: 'partial_cme', label: `Có quy định về số giờ/số ca và đào tạo liên tục nhưng chưa theo dõi/lưu trữ chặt chẽ`, align: 'partial' },
+            { value: 'no_recert', label: `Chưa có quy định duy trì/tái cấp chứng chỉ định kỳ`, align: 'gap' },
+            { value: 'no_body', label: `Chưa có cơ quan chức năng tổ chức thi sát hạch và cấp chứng chỉ chuyên biệt cho CPB`, align: 'gap' },
+            { value: 'unknown', label: `Không biết / Không có dữ liệu`, align: 'na' }
+          ]
+        },
+        {
+          id: 'A3',
+          num: `Câu 3`,
+          ref: `Mục 3, Bảng 1`,
+          text: `Tần suất đơn vị tổ chức huấn luyện mô phỏng (Simulation training) định kỳ cho ê-kíp về các tình huống cấp cứu CPB và an toàn người bệnh?`,
+          type: 'radio',
+          options: [
+            { value: 'ge_2', label: `≥ 2 lần/năm`, align: 'full' },
+            { value: '1', label: `1 lần/năm`, align: 'full' },
+            { value: 'lt_1', label: `Ít hơn 1 lần/năm`, align: 'partial' },
+            { value: 'never', label: `Chưa từng tổ chức`, align: 'gap' },
+            { value: 'unknown', label: `Không biết`, align: 'na' }
+          ]
+        },
+        {
+          id: 'A4',
+          num: `Câu 4`,
+          ref: `Mục 3, Bảng 1`,
+          multi: true,
+          text: `Bộ phận chạy máy CPB tại đơn vị có được tổ chức vận hành theo khung hệ thống quản lý chất lượng (ISO, tiêu chuẩn chất lượng BV, chỉ số chất lượng CPB, đánh giá nội bộ) được Ban Giám đốc phê duyệt bằng văn bản không?`,
+          type: 'checkbox',
+          options: [
+            { value: 'full_qms', label: `Có đầy đủ khung hệ thống quản lý chất lượng và đánh giá nội bộ định kỳ`, align: 'full' },
+            { value: 'partial', label: `Chỉ mới có một phần, chưa đầy đủ` },
+            { value: 'building', label: `Đang trong quá trình xây dựng` },
+            { value: 'hosp_sop', label: `Chỉ có quy trình chung nằm trong bộ SOP của toàn bệnh viện` },
+            { value: 'dept_sop', label: `Có bộ SOP riêng cho từng công đoạn kỹ thuật ban hành tại Khoa/Trung tâm`, align: 'full' }
+          ]
+        },
+        {
+          id: 'A5',
+          num: `Câu 5`,
+          ref: `Mục 8.1, Bảng 33`,
+          text: `Đơn vị có ban hành và áp dụng đầy đủ các Quy trình thao tác chuẩn (SOP) hoặc bảng kiểm bằng văn bản cho việc chuẩn bị, vận hành, cai máy và xử trí sự cố CPB không?`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Có ban hành đầy đủ SOP/bảng kiểm chuẩn và áp dụng thường quy`, align: 'full' },
+            { value: 'rare', label: `Đã xây dựng bảng kiểm chuẩn nhưng ít khi sử dụng trong thực hành`, align: 'partial' },
+            { value: 'none', label: `Chưa xây dựng hoặc không sử dụng bảng kiểm`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A6',
+          num: `Câu 6`,
+          ref: `Mục 8.1, Bảng 33`,
+          text: `Nhân sự chạy máy CPB có tham gia đánh giá người bệnh trước mổ (thiếu máu, chức năng thận/gan, dị ứng, HIT, kháng thể lạnh, BSA, bệnh nền...) trên biểu mẫu chuẩn hóa cùng ê-kíp phẫu thuật và gây mê trước khi chạy máy không?`,
+          type: 'radio',
+          options: [
+            { value: 'routine', label: `Có, thực hiện thường quy`, align: 'full' },
+            { value: 'complex_only', label: `Chỉ thực hiện ở ca phức tạp`, align: 'partial' },
+            { value: 'none', label: `Không thực hiện`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A7',
+          num: `Câu 7`,
+          ref: `Mục 8.1, Bảng 33`,
+          text: `Đơn vị có sử dụng thường quy bảng kiểm trước chạy máy (Pre-CPB checklist) đã được bệnh viện phê duyệt trong khi lắp ráp mạch và trước khi bắt đầu CPB cho 100% ca mổ không?`,
+          type: 'radio',
+          options: [
+            { value: '100pct', label: `Có, áp dụng cho 100% ca mổ`, align: 'full' },
+            { value: 'partial', label: `Có, nhưng chưa đạt 100% ca mổ`, align: 'partial' },
+            { value: 'none', label: `Không có/Không sử dụng`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A8',
+          num: `Câu 8`,
+          ref: `Mục 8.1, Bảng 33`,
+          text: `Bên cạnh bảng kiểm trước chạy máy, đơn vị có trang bị và sử dụng bộ bảng kiểm CPB chu phẫu và bảng kiểm xử trí sự cố khẩn cấp (ví dụ tắc khí, hỏng bơm, hỏng oxygenator, bóc tách ĐMC...) ngay tại máy tim phổi nhân tạo không?`,
+          type: 'radio',
+          options: [
+            { value: 'ready', label: `Có, luôn sẵn sàng tại máy CPB`, align: 'full' },
+            { value: 'not_at_machine', label: `Có nhưng chưa đặt sẵn tại máy`, align: 'partial' },
+            { value: 'none', label: `Chưa trang bị`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A9',
+          num: `Câu 9`,
+          ref: `Mục 8.1, Bảng 33`,
+          text: `Việc hoàn tất bảng kiểm chạy máy CPB có được báo cáo và xác nhận chính thức bởi cả ê-kíp trong bước "Team Time-Out" của Bảng kiểm An toàn Phẫu thuật trước khi rạch da không?`,
+          note: `Team Time Out (thường gọi tắt là Time Out) là khoảng dừng ngắn để hội ý và kiểm tra an toàn diễn ra ngay tại phòng mổ, ngay trước khi bác sĩ phẫu thuật thực hiện đường rạch da đầu tiên. Trong thời gian này, toàn bộ kíp mổ (gồm phẫu thuật viên, bác sĩ gây mê, kỹ thuật viên chạy máy CPB và điều dưỡng phòng mổ) sẽ tạm ngưng mọi việc đang làm để tập trung xác nhận lại các thông tin an toàn quan trọng.`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Có, được báo cáo và xác nhận lại đầy đủ trong bước Team Time-Out`, align: 'full' },
+            { value: 'no_cpb_item', label: `Có thực hiện Team Time-Out nhưng chưa xác nhận riêng mục bảng kiểm CPB`, align: 'partial' },
+            { value: 'none', label: `Chưa thực hiện bước Team Time-Out thường quy`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A10',
+          num: `Câu 10`,
+          ref: `Mục 3, Bảng 1`,
+          text: `Giao tiếp lời nói trong phòng mổ giữa phẫu thuật viên, bác sĩ gây mê và nhân sự chạy máy CPB có được chuẩn hóa và xác nhận lại theo nguyên tắc vòng lặp kín (Closed-loop communication) không?`,
+          type: 'radio',
+          options: [
+            { value: 'always', label: `Luôn luôn`, align: 'full' },
+            { value: 'often', label: `Thường xuyên`, align: 'full' },
+            { value: 'sometimes', label: `Thỉnh thoảng`, align: 'partial' },
+            { value: 'rarely_never', label: `Hiếm khi / Không bao giờ`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A11',
+          num: `Câu 11`,
+          ref: `Mục 3, Bảng 1`,
+          text: `Thu thập và lưu trữ dữ liệu hoạt động CPB`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'A11_1',
+              label: `11.1. Đơn vị có ghi nhận, tổng hợp dữ liệu hoạt động CPB và kết cục lâm sàng để đóng góp vào cơ sở dữ liệu/registry liên viện hoặc quốc gia, và sử dụng dữ liệu đó cho cải tiến chất lượng không?`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Thường quy`, align: 'full' },
+                { value: 'sometimes', label: `Thỉnh thoảng`, align: 'partial' },
+                { value: 'no_reg', label: `Chưa có quy định liên viện/quốc gia`, align: 'gap' },
+                { value: 'none', label: `Không thực hiện`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'A11_2',
+              label: `11.2. Đơn vị có sử dụng hệ thống lưu trữ dữ liệu CPB điện tử không?`,
+              type: 'radio',
+              options: [
+                { value: 'electronic', label: `Có, lưu trữ điện tử hoàn toàn`, align: 'full' },
+                { value: 'hybrid', label: `Kết hợp hồ sơ giấy và điện tử`, align: 'partial' },
+                { value: 'paper', label: `Chỉ lưu hồ sơ giấy`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'A12',
+          num: `Câu 12`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Đơn vị có thiết lập và vận hành hệ thống báo cáo sự cố y khoa/biến cố bất lợi nghiêm trọng (SAE) liên quan đến chạy máy CPB (tuân thủ Thông tư 43/2018/TT-BYT và các quy định hiện hành) không?`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'A12_1',
+              label: `12.1. Mức độ thực hiện báo cáo`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Thường xuyên báo cáo`, align: 'full' },
+                { value: 'rare', label: `Có nhưng ít thực hiện`, align: 'partial' },
+                { value: 'sae_only', label: `Chỉ báo cáo/kiểm thảo khi có sự cố nghiêm trọng`, align: 'partial' },
+                { value: 'none', label: `Chưa có quy trình riêng`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'A12_2',
+              label: `12.2. Hình thức báo cáo sự cố`,
+              type: 'radio',
+              options: [
+                { value: 'electronic', label: `Báo cáo điện tử` },
+                { value: 'paper', label: `Báo cáo giấy` },
+                { value: 'hybrid', label: `Kết hợp giấy và điện tử` },
+                { value: 'na', label: `Không áp dụng` }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'A13',
+          num: `Câu 13`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Đơn vị có triển khai đồng bộ 4 trụ cột xử trí sự cố CPB gồm: (1) Bảng kiểm sự cố khẩn cấp, (2) SOP xử trí, (3) Huấn luyện mô phỏng nhóm, và (4) Đánh giá đa chuyên khoa sau sự cố không?`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Có, triển khai đầy đủ cả 4 trụ cột`, align: 'full' },
+            { value: 'partial', label: `Chỉ triển khai một phần`, align: 'partial' },
+            { value: 'none', label: `Chưa triển khai`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'A14',
+          num: `Câu 14`,
+          ref: `Mục 4.2, Bảng 3`,
+          text: `Đơn vị có lưu trữ biến cố bất lợi (AE) điện tử, thực hiện phân tích nguyên nhân gốc rễ (RCA) một cách có hệ thống các sai sót/sự cố liên quan CPB và phổ biến bài học kinh nghiệm trong nội bộ hoặc liên viện không?`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'A14_1',
+              label: `14.1. Phạm vi và tần suất phân tích RCA`,
+              type: 'radio',
+              options: [
+                { value: 'routine_all', label: `Thường xuyên / Thường quy cho mọi sự cố và sự cố tiềm ẩn (near-miss)`, align: 'full' },
+                { value: 'sae_only', label: `Chỉ thực hiện đối với các sự cố nghiêm trọng`, align: 'partial' },
+                { value: 'inconsistent', label: `Không thường xuyên / Không nhất quán`, align: 'partial' },
+                { value: 'none', label: `Chưa triển khai / Không biết`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'A14_2',
+              label: `14.2. Hình thức lưu trữ dữ liệu các biến cố`,
+              type: 'radio',
+              options: [
+                { value: 'electronic', label: `Lưu trữ điện tử`, align: 'full' },
+                { value: 'paper', label: `Lưu trữ bằng giấy`, align: 'partial' },
+                { value: 'hybrid', label: `Kết hợp giấy và điện tử`, align: 'partial' },
+                { value: 'none', label: `Không lưu trữ`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'A15',
+          num: `Câu 15`,
+          ref: `Mục 4.2, Bảng 3`,
+          multi: true,
+          text: `Trung tâm/Khoa đã triển khai các hoạt động nào để xử lý, giảm thiểu sự cố y khoa, xây dựng "Văn hóa an toàn" và hạn chế rủi ro trong chạy máy CPB?`,
+          type: 'checkbox',
+          options: [
+            { value: 'checklist', label: `Sử dụng Bảng kiểm an toàn (Checklist) bắt buộc trước – trong – sau khi CPB và các SOP liên quan` },
+            { value: 'sim', label: `Tổ chức diễn tập sự cố khẩn cấp (Simulation training) định kỳ cho ê-kíp` },
+            { value: 'mdt', label: `Hội chẩn đa chuyên khoa, thảo luận về biến cố trong các buổi họp giao ban, sinh hoạt khoa học` },
+            { value: 'non_punitive', label: `Xây dựng môi trường khuyến khích báo cáo lỗi không trách phạt (Non-punitive reporting)` },
+            { value: 'none', label: `Chưa có chính sách hoặc hoạt động cụ thể về văn hóa an toàn` },
+            { value: 'other', label: `Khác (vui lòng ghi rõ)`, hasOther: true }
+          ]
+        }
+      ],
+
+      B: [
+        {
+          id: 'B1',
+          num: `Câu 1`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Trung tâm/Khoa có sử dụng cảm biến theo dõi áp lực liên tục trên đường động mạch (trước và sau màng oxy hóa – pre & post-oxygenator) và trên đường truyền dịch liệt tim (cardioplegia) trong quá trình CPB không?`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Đầy đủ cả đường động mạch (trước và sau màng oxy hóa) và đường truyền dịch liệt tim`, align: 'full' },
+            { value: 'art_only', label: `Chỉ theo dõi đường động mạch (trước và sau màng), không theo dõi đường liệt tim`, align: 'partial' },
+            { value: 'single_art', label: `Chỉ theo dõi 1 vị trí trên đường động mạch (trước hoặc sau màng)`, align: 'partial' },
+            { value: 'none', label: `Không trang bị hệ thống đo áp lực liên tục`, align: 'gap' },
+            { value: 'unknown', label: `Không biết`, align: 'na' }
+          ]
+        },
+        {
+          id: 'B2',
+          num: `Câu 2`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Cảm biến bọt khí (bubble detector) có được lắp đặt trên tất cả các đường ống dẫn máu/dịch đi vào cơ thể bệnh nhân trong lúc chạy CPB không?`,
+          type: 'radio',
+          options: [
+            { value: 'all_lines', label: `Luôn luôn lắp đặt trên tất cả các đường dẫn máu/dịch đi vào bệnh nhân`, align: 'full' },
+            { value: 'main_art', label: `Chỉ lắp đặt trên đường động mạch chính`, align: 'partial' },
+            { value: 'sometimes', label: `Thỉnh thoảng mới sử dụng`, align: 'gap' },
+            { value: 'none', label: `Không sử dụng`, align: 'gap' },
+            { value: 'other', label: `Khác`, hasOther: true }
+          ]
+        },
+        {
+          id: 'B3',
+          num: `Câu 3`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Máy CPB tại đơn vị có trang bị cảm biến mực máu (level sensor) trên bình chứa vỏ cứng (hardshell reservoir) với chế độ cảnh báo/ngắt bơm tự động trong mọi ca chạy máy không?`,
+          type: 'radio',
+          options: [
+            { value: 'always_active', label: `Có, và luôn kích hoạt chế độ báo động/tự động dừng bơm`, align: 'full' },
+            { value: 'not_active', label: `Có trang bị nhưng không thường xuyên kích hoạt`, align: 'partial' },
+            { value: 'none', label: `Không trang bị`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B4',
+          num: `Câu 4`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Trung tâm/Khoa có sẵn máy tim phổi nhân tạo hoàn chỉnh dự phòng hoặc các bộ phận dự phòng thiết yếu (tay quay cơ học, ắc quy/pin dự phòng, đầu bơm, nguồn đèn...) ở tất cả các thời điểm của ca mổ không?`,
+          type: 'radio',
+          options: [
+            { value: 'full_backup', label: `Luôn có sẵn máy CPB dự phòng nguyên chiếc tại khu vực phòng mổ`, align: 'full' },
+            { value: 'parts_only', label: `Chỉ có sẵn các bộ phận dự phòng rời ngay tại máy (tay quay cơ học, pin/ắc quy dự phòng, đèn pin...)`, align: 'full' },
+            { value: 'other_or', label: `Cần thời gian điều động máy từ phòng mổ khác nếu xảy ra sự cố`, align: 'partial' },
+            { value: 'none', label: `Không có hệ thống/bộ phận dự phòng sẵn sàng`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B5',
+          num: `Câu 5`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Đơn vị có xây dựng và thực hiện đúng hạn kế hoạch bảo trì, hiệu chuẩn và kiểm định an toàn định kỳ cho toàn bộ hệ thống máy CPB và thiết bị đi kèm không?`,
+          type: 'radio',
+          options: [
+            { value: 'scheduled', label: `Có kế hoạch bảo trì, hiệu chuẩn định kỳ rõ ràng và lưu hồ sơ đầy đủ`, align: 'full' },
+            { value: 'reactive', label: `Chỉ bảo trì/sửa chữa khi thiết bị gặp sự cố`, align: 'gap' },
+            { value: 'none', label: `Không có quy trình bảo trì chính thức`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B6',
+          num: `Câu 6`,
+          ref: `Mục 4.1, Bảng 2`,
+          text: `Đơn vị có ưu tiên cân nhắc sử dụng đầu bơm động mạch ly tâm (centrifugal pump) thay cho bơm con lăn (roller pump) để tăng tính tương thích sinh học máu và an toàn (giảm nguy cơ tắc khí/quá áp) không?`,
+          type: 'radio',
+          options: [
+            { value: 'centrifugal_most', label: `Ưu tiên sử dụng bơm ly tâm (Centrifugal pump) cho đa số các ca`, align: 'full' },
+            { value: 'roller_main', label: `Sử dụng bơm con lăn (Roller pump) là chủ yếu`, align: 'gap' },
+            { value: 'selective', label: `Tùy thuộc vào từng loại phẫu thuật phức tạp hoặc khả năng chi trả của người bệnh`, align: 'partial' }
+          ]
+        },
+        {
+          id: 'B7',
+          num: `Câu 7`,
+          ref: `Mục 4.3, Bảng 4`,
+          text: `Hệ thống cấp khí trung tâm (O2, khí nén, CO2) có được kiểm tra trước mổ, theo dõi liên tục trong khi chạy máy và luôn có sẵn bình khí dự phòng (cylinder) tại phòng mổ không?`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Đã kiểm tra nguồn khí trung tâm trước mổ, theo dõi trong mổ VÀ luôn có bình khí dự phòng sẵn sàng tại phòng mổ`, align: 'full' },
+            { value: 'no_cyl', label: `Kiểm tra, theo dõi nguồn khí trung tâm nhưng KHÔNG có bình khí dự phòng sẵn tại phòng mổ`, align: 'partial' },
+            { value: 'pre_only', label: `Chỉ kiểm tra nguồn khí trung tâm trước khi khởi động CPB, không theo dõi liên tục`, align: 'partial' },
+            { value: 'none', label: `Không có quy trình kiểm tra cố định`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B8',
+          num: `Câu 8`,
+          ref: `Mục 4.3, Bảng 4`,
+          text: `Đơn vị có thực hiện theo dõi nồng độ các loại khí đầu vào (O2/FiO2, khí mê bốc hơi) và khí xả đầu ra (CO2, khí mê thải) của phổi nhân tạo trong quá trình CPB không?`,
+          type: 'radio',
+          options: [
+            { value: 'both', label: `Theo dõi liên tục/định kỳ cả dòng khí đầu vào và dòng khí xả đầu ra`, align: 'full' },
+            { value: 'inlet_only', label: `Chỉ theo dõi dòng khí đầu vào (lưu lượng khí quét, nồng độ FiO2)`, align: 'partial' },
+            { value: 'exhaust_only', label: `Chỉ theo dõi dòng khí xả đầu ra`, align: 'partial' },
+            { value: 'none', label: `Không thực hiện theo dõi nồng độ khí`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B9',
+          num: `Câu 9`,
+          ref: `Mục 4.3, Bảng 4`,
+          text: `Khi sử dụng thuốc mê hô hấp đường bốc hơi (volatile anaesthetic agents) qua máy CPB, Trung tâm/Khoa có trang bị hệ thống thu gom khí thải (scavenging system) an toàn tại cổng thoát khí của màng trao đổi oxy không?`,
+          type: 'radio',
+          options: [
+            { value: 'always', label: `Luôn sử dụng hệ thống thu gom khí thải (scavenging system) tại cổng thoát khí của màng oxy hóa`, align: 'full' },
+            { value: 'no_scav', label: `Có dùng thuốc mê hô hấp qua CPB nhưng KHÔNG có hệ thống thu gom khí thải`, align: 'gap' },
+            { value: 'tiva_only', label: `Không sử dụng thuốc mê hô hấp qua máy CPB (chỉ dùng thuốc mê đường tĩnh mạch – TIVA)`, align: 'na' }
+          ]
+        },
+        {
+          id: 'B10',
+          num: `Câu 10`,
+          ref: `Mục 4.4, Bảng 5`,
+          text: `Đơn vị có áp dụng thường quy quy trình bơm tráng khí CO2 (CO2 flush, khoảng 5 phút) vào hệ thống mạch dây/oxygenator CPB trước khi mồi dịch để giảm vi thuyên tắc khí không?`,
+          type: 'radio',
+          options: [
+            { value: 'routine', label: `Đã ban hành thành quy trình chuẩn và áp dụng thường quy cho tất cả các ca`, align: 'full' },
+            { value: 'selective', label: `Có thực hiện nhưng không thường quy (chỉ áp dụng cho ca nguy cơ cao hoặc tùy phẫu thuật viên/KTV)`, align: 'partial' },
+            { value: 'rare', label: `Thỉnh thoảng mới thực hiện khi có điều kiện`, align: 'partial' },
+            { value: 'none', label: `Chưa áp dụng quy trình này`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B11',
+          num: `Câu 11`,
+          ref: `Mục 4.4, Bảng 5`,
+          text: `(Chỉ dành cho đơn vị CÓ thực hiện thổi khí CO2 phẫu trường) Khi sử dụng CO2 thổi phẫu trường, kíp chạy máy có chủ động theo dõi PaCO2/pH và điều chỉnh lưu lượng khí quét (sweep gas) cũng như lưu lượng hút máu phẫu trường để tránh toan tăng CO2 máu không?`,
+          type: 'radio',
+          options: [
+            { value: 'controlled', label: `Cài đặt lưu lượng dòng CO2 chuẩn hóa (thường ≤ 2–5 L/phút) kết hợp theo dõi sát PaCO2 khí máu động mạch để điều chỉnh kịp thời`, align: 'full' },
+            { value: 'uncontrolled', label: `Thổi khí CO2 liên tục nhưng không duy trì kiểm soát chặt chẽ lưu lượng dòng`, align: 'partial' },
+            { value: 'no_protocol', label: `Không có quy định cụ thể về việc điều chỉnh dòng CO2 theo khí máu`, align: 'gap' },
+            { value: 'na', label: `Không áp dụng (Đơn vị không thực hiện thổi khí CO2 phẫu trường)`, align: 'na' }
+          ]
+        },
+        {
+          id: 'B12',
+          num: `Câu 12`,
+          ref: `Mục 4.5, Bảng 6`,
+          text: `Trung tâm/Khoa có ban hành và áp dụng quy trình giám sát, phát hiện sớm nhiễm khuẩn Mycobacterium chimaera (liên quan đến máy trao đổi nhiệt HCU) theo tiêu chuẩn của các chính sách y tế hiện hành không?`,
+          type: 'radio',
+          options: [
+            { value: 'sop', label: `Đã có quy trình chuẩn (SOP) giám sát riêng theo tiêu chuẩn bệnh viện`, align: 'full' },
+            { value: 'general', label: `Có theo dõi nhiễm khuẩn bệnh viện chung, chưa có quy trình riêng cho M. chimaera`, align: 'partial' },
+            { value: 'none', label: `Chưa áp dụng quy trình giám sát này`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B13',
+          num: `Câu 13`,
+          ref: `Mục 4.5, Bảng 6`,
+          text: `Đơn vị có thực hiện định kỳ (tối thiểu hằng năm và đúng chu kỳ khuyến cáo của hãng) việc lấy mẫu nước, vệ sinh, thay lọc nước 0,2 µm và khử khuẩn máy trao đổi nhiệt (HCU) không?`,
+          type: 'radio',
+          options: [
+            { value: 'annual', label: `Có, thực hiện định kỳ tối thiểu 1 lần/năm (hoặc dày hơn theo khuyến cáo của nhà sản xuất)`, align: 'full' },
+            { value: 'irregular', label: `Thực hiện không đều đặn (chỉ khi nhớ hoặc khi ghi nhận nguy cơ)`, align: 'partial' },
+            { value: 'external_only', label: `Chỉ làm sạch bên ngoài, không thực hiện quy trình khử khuẩn hệ thống nước định kỳ`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B14',
+          num: `Câu 14`,
+          ref: `Mục 4.5, Bảng 6`,
+          text: `Các máy trao đổi nhiệt (HCU) dùng nước tại đơn vị có được bố trí đặt bên ngoài phòng mổ (qua lỗ xuyên tường hoặc phòng kỹ thuật riêng) để tránh khí thải nhiễm khuẩn bay vào phẫu trường không?`,
+          type: 'radio',
+          options: [
+            { value: 'outside_or', label: `Đặt bên ngoài phòng mổ (qua lỗ xuyên tường hoặc phòng kỹ thuật riêng)`, align: 'full' },
+            { value: 'inside_far', label: `Đặt trong phòng mổ nhưng nằm ngoài vùng vô khuẩn và cách xa phẫu trường`, align: 'partial' },
+            { value: 'inside_near', label: `Đặt ngay sát máy CPB trong phòng mổ (khoảng cách gần)`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B15',
+          num: `Câu 15`,
+          ref: `Mục 4.6, Bảng 7`,
+          text: `Đơn vị có sử dụng hệ thống ghi nhận dữ liệu điện tử tự động (Electronic Perfusion Record / DMS kết nối trực tiếp máy HLM) để lưu trữ thông số chạy máy phục vụ đánh giá và phân tầng nguy cơ không?`,
+          type: 'radio',
+          options: [
+            { value: 'auto', label: `Ghi nhận tự động liên tục bằng phần mềm/hệ thống dữ liệu điện tử tích hợp`, align: 'full' },
+            { value: 'hybrid', label: `Kết hợp giữa ghi nhận tự động một số thông số và ghi chép thủ công (bảng giấy)`, align: 'partial' },
+            { value: 'manual', label: `Ghi chép hoàn toàn thủ công bằng tay trên bảng theo dõi CPB giấy`, align: 'gap' },
+            { value: 'none', label: `Chưa có quy trình chuẩn hóa về việc ghi nhận dữ liệu`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'B16',
+          num: `Câu 16`,
+          ref: `Mục 4.6, Bảng 7`,
+          text: `Nhân sự CPB tại đơn vị có thu thập, nhập liệu thông số chạy máy vào cơ sở dữ liệu/registry nội viện và sử dụng dữ liệu đó để phân tích chỉ số chất lượng (ví dụ: thời gian MAP < 50 mmHg, DO2 tối thiểu, truyền máu) nhằm cải tiến chất lượng không?`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Đã thu thập dữ liệu thường quy vào hệ thống riêng cho CPB và chủ động tham gia thanh kiểm tra/cải tiến chất lượng cấp Khoa/Bệnh viện`, align: 'full' },
+            { value: 'collect_no_qi', label: `Có thu thập dữ liệu vào cơ sở dữ liệu riêng cho CPB nhưng ít khi sử dụng cho các chương trình cải tiến chất lượng`, align: 'partial' },
+            { value: 'chart_only', label: `Chỉ lưu trữ hồ sơ bệnh án cá thể, không có cơ sở dữ liệu riêng cho CPB`, align: 'gap' },
+            { value: 'none', label: `Chưa triển khai thu thập dữ liệu thành hệ thống riêng cho CPB`, align: 'gap' }
+          ]
+        }
+      ],
+
+      C: [
+        {
+          id: 'C1',
+          num: `Câu 1`,
+          ref: `Mục 5.1, Bảng 8`,
+          text: `Trước khi tiến hành mổ, phẫu thuật viên và kỹ thuật viên chạy máy tại đơn vị có thống nhất trước về kích thước và chủng loại cannula động mạch/tĩnh mạch để đảm bảo dòng trở về và lưu lượng tưới máu phù hợp với giải phẫu mạch và loại phẫu thuật của từng bệnh nhân không?`,
+          type: 'radio',
+          options: [
+            { value: 'always', label: `Luôn trao đổi và thống nhất trước mổ cho tất cả các ca`, align: 'full' },
+            { value: 'complex', label: `Chỉ thống nhất trước ở các ca mổ phức tạp hoặc bệnh nhân có thể trạng đặc biệt`, align: 'partial' },
+            { value: 'surgeon_at_table', label: `Việc chọn cannula do phẫu thuật viên quyết định tại thời điểm đặt, ít khi trao đổi trước`, align: 'gap' },
+            { value: 'none', label: `Không có quy trình thống nhất trước mổ`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'C2',
+          num: `Câu 2`,
+          ref: `Mục 5.1, Bảng 8`,
+          text: `Trung tâm/Khoa có ứng dụng siêu âm động mạch chủ lên qua phẫu trường (Epiaortic ultrasonography) để đánh giá mảng xơ vữa, từ đó lựa chọn vị trí đặt cannula/kẹp ĐMC nhằm giảm nguy cơ tổn thương não/tai biến mạch máu não không?`,
+          type: 'radio',
+          options: [
+            { value: 'routine_high_risk', label: `Sử dụng thường quy hoặc ưu tiên cho các bệnh nhân nguy cơ cao xơ vữa ĐMC`, align: 'full' },
+            { value: 'toe_only', label: `Chỉ sử dụng siêu âm tim qua thực quản (TOE), không dùng siêu âm Epiaortic trực tiếp`, align: 'partial' },
+            { value: 'rare', label: `Hiếm khi sử dụng`, align: 'gap' },
+            { value: 'none', label: `Chưa triển khai kỹ thuật này`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'C3',
+          num: `Câu 3`,
+          ref: `Mục 5.2, Bảng 9`,
+          text: `Để giảm thiểu tổn thương các thành phần máu (tán huyết, kích hoạt đáp ứng viêm), đơn vị áp dụng các biện pháp kiểm soát lực hút phẫu trường (cardiotomy suction) và đường giải áp (venting lines) như thế nào?`,
+          type: 'radio',
+          options: [
+            { value: 'both', label: `Hạn chế tối đa việc hút trực tiếp từ phẫu trường (cardiotomy suction) VÀ kiểm soát chặt chẽ để tránh cuộn bọt khí (air entrainment) vào bình chứa/đường vent`, align: 'full' },
+            { value: 'air_only', label: `Chỉ kiểm soát tránh cuộn bọt khí, vẫn sử dụng hút phẫu trường liên tục/rộng rãi`, align: 'partial' },
+            { value: 'habit', label: `Hút phẫu trường theo thói quen của phẫu thuật viên, chưa có quy định kiểm soát bọt khí đường vent`, align: 'gap' },
+            { value: 'none', label: `Chưa chú trọng đến các biện pháp hạn chế tổn thương máu từ hệ thống hút`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'C4',
+          num: `Câu 4`,
+          ref: `Mục 5.3, Bảng 10`,
+          text: `Đơn vị có cân nhắc sử dụng bình chứa máu phẫu trường tách biệt (separate cardiotomy reservoir / dual-chamber) để thu gom riêng máu chảy trung thất (SMB) trước khi quyết định xử lý hoặc loại bỏ không?`,
+          type: 'radio',
+          options: [
+            { value: 'always', label: `Có, luôn sử dụng bình chứa phẫu trường riêng biệt`, align: 'full' },
+            { value: 'high_risk', label: `Chỉ sử dụng khi thực hiện các ca phẫu thuật nguy cơ cao`, align: 'partial' },
+            { value: 'integrated', label: `Không, sử dụng chung bình chứa tĩnh mạch tích hợp (integrated reservoir)`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'C5',
+          num: `Câu 5`,
+          ref: `Mục 5.4, Bảng 11`,
+          text: `Loại màng oxy hóa nào được Trung tâm/Khoa ưu tiên lựa chọn làm tiêu chuẩn thường quy cho các ca CPB?`,
+          type: 'radio',
+          options: [
+            { value: 'microporous', label: `Màng xốp vi mô (Microporous membrane oxygenator)`, align: 'full' },
+            { value: 'pmp', label: `Màng Polymethylpentene (PMP)`, align: 'full' },
+            { value: 'tender', label: `Không rõ / Phụ thuộc lô thầu`, align: 'na' },
+            { value: 'other', label: `Loại khác`, hasOther: true }
+          ]
+        },
+        {
+          id: 'C6',
+          num: `Câu 6`,
+          ref: `Mục 5.5, Bảng 12`,
+          text: `Với các ca phẫu thuật dự kiến có thời gian CPB kéo dài, Trung tâm/Khoa có ưu tiên sử dụng Bơm ly tâm (Centrifugal pump) thay cho Bơm con lăn không?`,
+          type: 'radio',
+          options: [
+            { value: 'all', label: `Sử dụng bơm ly tâm thường quy cho tất cả các ca mổ tim`, align: 'full' },
+            { value: 'prolonged', label: `Ưu tiên dùng bơm ly tâm cho các ca dự kiến CPB kéo dài`, align: 'full' },
+            { value: 'roller', label: `Vẫn sử dụng bơm con lăn cho đa số các ca bất kể thời gian`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'C7',
+          num: `Câu 7`,
+          ref: `Mục 5.7, Bảng 14`,
+          text: `Trung tâm/Khoa có ưu tiên sử dụng các bộ dây/màng CPB đã được xử lý bề mặt bằng công nghệ tương thích sinh học (biocompatible surface coating – như phủ Heparin, Phosphorylcholine, Synthetic polymer...) để giảm biến chứng không?`,
+          type: 'radio',
+          options: [
+            { value: 'routine', label: `Có, sử dụng thường quy hệ thống CPB có phủ bề mặt tương thích sinh học`, align: 'full' },
+            { value: 'high_risk', label: `Chỉ sử dụng cho một số nhóm bệnh nhân nguy cơ cao (phẫu thuật kéo dài, nguy cơ chảy máu...)`, align: 'partial' },
+            { value: 'none', label: `Không sử dụng hệ thống có phủ bề mặt (chỉ dùng loại tiêu chuẩn)`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'C8',
+          num: `Câu 8`,
+          ref: `Mục 5.7, Bảng 14`,
+          text: `Đơn vị có cân nhắc áp dụng các cải tiến hệ thống tương thích sinh học nhằm mục đích bảo vệ phổi, hạn chế phản ứng viêm và kích ứng oxy hóa (oxidative stress) không?`,
+          type: 'radio',
+          options: [
+            { value: 'routine', label: `Có, đây là tiêu chí được cân nhắc thường quy khi lựa chọn vật tư/trang thiết bị CPB`, align: 'full' },
+            { value: 'high_risk', label: `Chỉ cân nhắc ở nhóm bệnh nhân nguy cơ cao`, align: 'partial' },
+            { value: 'none', label: `Không chú trọng tiêu chí này khi lựa chọn thiết bị`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'C9',
+          num: `Câu 9`,
+          ref: `Mục 5.8, Bảng 15`,
+          text: `Để ngăn ngừa hiện tượng tích điện do ma sát (triboelectric charges), Trung tâm/Khoa áp dụng giải pháp nào tại vùng tiếp xúc với bơm?`,
+          type: 'radio',
+          options: [
+            { value: 'silicone_centrifugal', label: `Sử dụng ống cao su silicone (silicone rubber tubing) tại vị trí tiếp xúc bơm con lăn HOẶC sử dụng bơm ly tâm`, align: 'full' },
+            { value: 'pvc_roller', label: `Sử dụng ống PVC tiêu chuẩn trên bơm con lăn`, align: 'gap' },
+            { value: 'unknown', label: `Không rõ loại vật liệu ống dây đang sử dụng`, align: 'na' }
+          ]
+        },
+        {
+          id: 'C10',
+          num: `Câu 10`,
+          ref: `Mục 5.8, Bảng 15`,
+          text: `Trong việc lựa chọn hệ thống dây CPB, Trung tâm/Khoa có ưu tiên chọn loại sử dụng chất làm dẻo TOTM thay vì DEHP để tránh thôi nhiễm độc chất từ nhựa không?`,
+          type: 'radio',
+          options: [
+            { value: 'totm', label: `Ưu tiên chọn hệ thống dây dùng chất làm dẻo TOTM (DEHP-free)`, align: 'full' },
+            { value: 'dehp', label: `Hiện vẫn đang sử dụng hệ thống dây dùng chất làm dẻo DEHP`, align: 'gap' },
+            { value: 'unknown', label: `Không rõ thành phần chất làm dẻo trong bộ dây đang sử dụng`, align: 'na' }
+          ]
+        }
+      ],
+
+      D: [
+        {
+          id: 'D1',
+          num: `Câu 1`,
+          ref: `Mục 6.1, Bảng 16`,
+          text: `Trung tâm/Khoa có đo lưu lượng máu thực tế đến bệnh nhân bằng cảm biến siêu âm (ultrasonic measurement) trên đường động mạch không?`,
+          type: 'radio',
+          options: [
+            { value: 'ultrasonic', label: `Có, đo liên tục bằng cảm biến siêu âm trên đường động mạch`, align: 'full' },
+            { value: 'rpm', label: `Không, chỉ tính toán lưu lượng dựa trên tốc độ vòng quay bơm (RPM)`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D2',
+          num: `Câu 2`,
+          ref: `Mục 6.1, Bảng 16`,
+          text: `Anh/chị có sử dụng thiết bị theo dõi liên tục áp lực trên đường động mạch (trước và sau oxygenator) VÀ trên đường truyền dung dịch làm ngưng tim (cardioplegia) không?`,
+          type: 'radio',
+          options: [
+            { value: 'full', label: `Có sử dụng thiết bị theo dõi áp lực trên cả đường động mạch (trước và sau màng oxy hóa) VÀ đường truyền dung dịch làm ngưng tim`, align: 'full' },
+            { value: 'art_only', label: `Chỉ đo áp lực đường động mạch (trước hoặc sau màng), không đo đường truyền cardioplegia`, align: 'partial' },
+            { value: 'none', label: `Không trang bị hệ thống đo áp lực liên tục`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D3',
+          num: `Câu 3`,
+          ref: `Mục 6.1, Bảng 16`,
+          text: `Việc theo dõi nhiệt độ và độ bão hòa oxy trong quá trình CPB được thực hiện ra sao?`,
+          note: `Đánh dấu 1 ô cho mỗi hàng`,
+          type: 'matrix',
+          cols: [
+            { value: 'routine', label: `Thường quy`, align: 'full' },
+            { value: 'selective', label: `Khi cần / Chọn lọc`, align: 'partial' },
+            { value: 'rare', label: `Hiếm khi`, align: 'gap' },
+            { value: 'never', label: `Không bao giờ`, align: 'gap' }
+          ],
+          rows: [
+            { id: 'D3_temp_art', label: `Theo dõi nhiệt độ máu đầu ra đường động mạch của oxygenator` },
+            { id: 'D3_svo2_hct', label: `Theo dõi liên tục độ bão hòa oxy tĩnh mạch trung tâm (SvO2) và Hematocrit` }
+          ]
+        },
+        {
+          id: 'D4',
+          num: `Câu 4`,
+          ref: `Mục 6.1, Bảng 16`,
+          text: `Đơn vị có thực hiện xét nghiệm khí máu động mạch/tĩnh mạch định kỳ hoặc dùng hệ thống đo khí máu liên tục trong mọi ca CPB không?`,
+          type: 'radio',
+          options: [
+            { value: 'inline', label: `Đo liên tục bằng hệ thống theo dõi trong mạch (in-line monitoring)`, align: 'full' },
+            { value: '20_30', label: `Định kỳ mỗi 20–30 phút (hoặc khi thay đổi nhiệt độ/trạng thái lâm sàng)`, align: 'full' },
+            { value: '31_60', label: `Định kỳ mỗi 31–60 phút`, align: 'partial' },
+            { value: 'adhoc', label: `Không có quy trình cố định / Chỉ đo khi nghi ngờ bất thường`, align: 'gap' },
+            { value: 'none', label: `Không đo trong lúc chạy máy`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D5',
+          num: `Câu 5`,
+          ref: `Mục 6.1, Bảng 16`,
+          text: `Trong quá trình chạy máy CPB, đơn vị có đo đồng thời nhiệt độ máu (động mạch/tĩnh mạch) và ít nhất 2 vị trí nhiệt độ mô (vòm họng/thực quản và bàng quang/trực tràng) để kiểm soát tránh quá nhiệt không?`,
+          type: 'radio',
+          options: [
+            { value: 'blood_2tissue', label: `Có, đo đồng thời nhiệt độ máu và ít nhất 2 vị trí nhiệt độ mô`, align: 'full' },
+            { value: 'blood_1tissue', label: `Chỉ đo nhiệt độ máu và 1 vị trí nhiệt độ mô`, align: 'partial' },
+            { value: 'none', label: `Không đo đồng thời các vị trí trên`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D6',
+          num: `Câu 6`,
+          ref: `Mục 6.2, Bảng 17, 18, 19, 20`,
+          text: `Các phương pháp theo dõi thần kinh và huyết động (Neuromonitoring / Hemodynamic monitoring) sau được sử dụng với mức độ nào?`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'D6_1',
+              label: `6.1. Thiết bị đo oxy não NIRS (rScO2) kết hợp với phác đồ can thiệp chuẩn hóa (tối ưu vị trí đầu/cannula, MAP, HCT, PaCO2, lưu lượng) khi rScO2 giảm (ví dụ giảm > 15–20% so với nền hoặc < 50%)`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'rare', label: `Hiếm khi`, align: 'gap' },
+                { value: 'never', label: `Không bao giờ / Không có thiết bị`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'D6_2',
+              label: `6.2. Thiết bị theo dõi độ mê bằng điện não đồ xử lý số (BIS, PSI/SedLine, Entropy...) trong quá trình chạy máy CPB (đặc biệt khi dùng gây mê tĩnh mạch TIVA) để tránh thức tỉnh và tránh mê quá sâu`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'rare', label: `Hiếm khi`, align: 'gap' },
+                { value: 'never', label: `Không bao giờ / Không có thiết bị`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'D6_3',
+              label: `6.3. Catheter động mạch phổi (PAC/Swan-Ganz) ở những bệnh nhân chọn lọc (nguy cơ cao, rối loạn chức năng thất nặng, phẫu thuật phức tạp) thay vì đặt thường quy hay bỏ hoàn toàn`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Thường quy`, align: 'partial' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'full' },
+                { value: 'rare', label: `Hiếm khi`, align: 'partial' },
+                { value: 'never', label: `Không bao giờ / Không có thiết bị`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'D6_4',
+              label: `6.4. Siêu âm tim qua thực quản (TOE/TEE) thực hiện bởi bác sĩ được đào tạo/có chứng chỉ trong các ca phẫu thuật tim có CPB (trừ khi có chống chỉ định tuyệt đối)`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'rare', label: `Hiếm khi`, align: 'gap' },
+                { value: 'never', label: `Không bao giờ / Không có thiết bị`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'D7',
+          num: `Câu 7`,
+          ref: `Mục 7.1, Bảng 21`,
+          text: `Đối với bệnh nhân phẫu thuật tim được duy trì mê bằng thuốc mê bốc hơi (tránh propofol), đơn vị có cân nhắc áp dụng kỹ thuật tiền thích nghi thiếu máu từ xa (RIPC – bơm xả băng đo huyết áp chi theo chu kỳ trước CPB) không?`,
+          type: 'radio',
+          options: [
+            { value: 'yes', label: `Có cân nhắc/áp dụng kỹ thuật RIPC`, align: 'full' },
+            { value: 'no', label: `Chưa áp dụng RIPC trong lâm sàng`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D8',
+          num: `Câu 8`,
+          ref: `Mục 7.2, Bảng 22`,
+          text: `Quản lý thuốc trước phẫu thuật`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'D8_1',
+              label: `8.1. Trước phẫu thuật, anh/chị có kiểm tra danh sách các thuốc đã được kê cho người bệnh để xác nhận xem người bệnh có sử dụng các loại thuốc chống chỉ định/cần lưu ý với CPB không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có kiểm tra danh sách thuốc của người bệnh`, align: 'full' },
+                { value: 'no', label: `Không kiểm tra`, align: 'gap' },
+                { value: 'other', label: `Khác`, hasOther: true }
+              ]
+            },
+            {
+              id: 'D8_2',
+              label: `8.2. Đối với bệnh nhân đang điều trị statin mạn tính trước mổ, đơn vị có duy trì tiếp tục statin ở liều thường dùng trong giai đoạn chu phẫu (không ngưng đột ngột và không nạp liều bổ sung) không?`,
+              type: 'radio',
+              options: [
+                { value: 'continue', label: `Tiếp tục duy trì Statin theo liều hiện tại`, align: 'full' },
+                { value: 'stop', label: `Tạm ngưng Statin trước mổ`, align: 'gap' },
+                { value: 'by_md', label: `Tùy bác sĩ nội khoa / gây mê`, align: 'partial' },
+                { value: 'no_track', label: `Không theo dõi`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'D8_3',
+              label: `8.3. Đối với bệnh nhân đang dùng thuốc chẹn beta mạn tính, đơn vị có duy trì tiếp tục thuốc chẹn beta trong giai đoạn chu phẫu (có thể chuyển sang loại tác dụng ngắn nếu cần) để dự phòng rối loạn nhịp sau mổ không?`,
+              type: 'radio',
+              options: [
+                { value: 'continue', label: `Tiếp tục dùng thuốc chẹn beta`, align: 'full' },
+                { value: 'stop', label: `Ngừng thuốc chẹn beta trước mổ`, align: 'gap' },
+                { value: 'by_md', label: `Tùy bác sĩ nội khoa / gây mê`, align: 'partial' },
+                { value: 'no_track', label: `Không theo dõi`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'D9',
+          num: `Câu 9`,
+          ref: `Mục 7.4, Bảng 24`,
+          text: `Đối với bệnh nhân người lớn nguy cơ cao hoặc thiếu máu trước mổ, đơn vị có thực hiện siêu lọc cải tiến sau cai máy (MUF) hoặc kết hợp CUF + MUF (chú ý tránh rút dịch CUF quá mức > 32 mL/kg) để giảm chảy máu và truyền máu không?`,
+          type: 'radio',
+          options: [
+            { value: 'muf_cufmuf', label: `Có, sử dụng siêu lọc cải tiến (MUF) HOẶC kết hợp siêu lọc liên tục với siêu lọc cải tiến (CUF + MUF)`, align: 'full' },
+            { value: 'cuf_only', label: `Chỉ sử dụng siêu lọc liên tục (CUF) đơn thuần`, align: 'partial' },
+            { value: 'none', label: `Không thực hiện siêu lọc máu trong CPB`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D10',
+          num: `Câu 10`,
+          ref: `Mục 7.5, Bảng 25`,
+          text: `Đơn vị có áp dụng chiến lược bảo vệ cơ tim cá thể hóa (lựa chọn loại dung dịch liệt tim, nhiệt độ, đường truyền xuôi dòng/ngược dòng/kết hợp, đơn liều hay đa liều) theo tình trạng lâm sàng và độ phức tạp ca mổ thay vì dùng cố định một công thức duy nhất không?`,
+          type: 'radio',
+          options: [
+            { value: 'individualized', label: `Có áp dụng cá thể hóa dựa trên từng ca mổ`, align: 'full' },
+            { value: 'fixed', label: `Sử dụng cố định một loại dung dịch liệt tim duy nhất cho tất cả các ca mổ theo quy định chung của Trung tâm/Khoa`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D11',
+          num: `Câu 11`,
+          ref: `Mục 7.5, Bảng 25`,
+          text: `Đối với bệnh nhân thiếu máu, BSA thấp, bệnh thận mạn (CKD) hoặc mổ phức tạp kéo dài, đơn vị có ưu tiên cân nhắc sử dụng liệt tim máu (blood cardioplegia) để hạn chế pha loãng máu và truyền máu không?`,
+          type: 'radio',
+          options: [
+            { value: 'selective', label: `Có cân nhắc dùng dung dịch liệt tim máu cho nhóm bệnh nhân chọn lọc`, align: 'full' },
+            { value: 'routine', label: `Sử dụng dung dịch liệt tim máu thường quy cho đa số các ca`, align: 'full' },
+            { value: 'crystalloid', label: `Không, sử dụng dung dịch liệt tim tinh thể (crystalloid cardioplegia) làm tiêu chuẩn chính`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D12',
+          num: `Câu 12`,
+          ref: `Mục 7.5, Bảng 26`,
+          text: `Đơn vị có thực hiện đánh giá có hệ thống chức năng thất trái (LV) và thất phải (RV) bằng TOE trước và ngay sau CPB để kiểm tra tức thì chất lượng bảo vệ cơ tim không?`,
+          type: 'radio',
+          options: [
+            { value: 'all', label: `Thực hiện TOE trước và sau CPB cho tất cả bệnh nhân mổ tim (trừ khi có chống chỉ định)`, align: 'full' },
+            { value: 'hf_only', label: `Chỉ thực hiện TOE khi bệnh nhân có biểu hiện suy tim hoặc khó cai CPB`, align: 'partial' },
+            { value: 'none', label: `Chưa đánh giá chức năng thất bằng TOE thường quy trong mổ`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D13',
+          num: `Câu 13`,
+          ref: `Mục 7.5, Bảng 27`,
+          text: `Trung tâm/Khoa có quy trình đánh giá thường quy chức năng thất trái/phải (vận động vách liên thất) và theo dõi sự giải phóng các enzyme cơ tim đặc hiệu (Troponin, CK-MB) trong 24 giờ đầu sau mổ để kiểm soát chất lượng bảo vệ cơ tim không?`,
+          type: 'radio',
+          options: [
+            { value: 'routine', label: `Có, luôn đánh giá thường quy chức năng thất và men tim trong 24 giờ đầu sau phẫu thuật`, align: 'full' },
+            { value: 'deterioration', label: `Chỉ làm xét nghiệm men tim hoặc siêu âm khi bệnh nhân có biểu hiện diễn tiến xấu`, align: 'partial' },
+            { value: 'none', label: `Không đánh giá thường quy các chỉ số này trong 24 giờ đầu`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'D14',
+          num: `Câu 14`,
+          ref: `Mục 7.6, Bảng 28`,
+          text: `Bảo vệ Não (Brain Protection)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'D14_1',
+              label: `14.1. Trong các ca phẫu thuật tim thường quy khi có thể đảm bảo duy trì DO2 đầy đủ, đơn vị có cân nhắc áp dụng chạy máy CPB đẳng nhiệt (normothermic CPB) thay vì hạ thân nhiệt thường quy để giảm rối loạn nhận thức sau mổ không?`,
+              type: 'radio',
+              options: [
+                { value: 'normo', label: `Có cân nhắc áp dụng CPB đẳng nhiệt`, align: 'full' },
+                { value: 'hypo', label: `Không áp dụng (vẫn hạ thân nhiệt thường quy)`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'D14_2',
+              label: `14.2. Trong quá trình làm ấm lại (rewarming) và duy trì CPB, đơn vị có tuân thủ nghiêm ngặt việc giới hạn nhiệt độ máu đầu ra động mạch của phổi nhân tạo không vượt quá 37°C (kết hợp làm ấm chậm) để tránh tăng thân nhiệt không?`,
+              type: 'radio',
+              options: [
+                { value: 'limit_37', label: `Có, giới hạn tối đa ở mức 37°C`, align: 'full' },
+                { value: 'no_limit', label: `Chưa kiểm soát mức giới hạn 37°C`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'D15',
+          num: `Câu 15`,
+          ref: `Mục 7.7, Bảng 29`,
+          text: `Bảo vệ Thận (Kidney Protection): Đơn vị có cân nhắc truyền tĩnh mạch hỗn hợp acid amin cân bằng quanh phẫu thuật (gồm cả trong CPB) để giảm tổn thương thận cấp (AKI) không?`,
+          type: 'radio',
+          options: [
+            { value: 'yes', label: `Có cân nhắc sử dụng`, align: 'full' },
+            { value: 'no', label: `Không sử dụng / Chưa có sẵn chế phẩm tại đơn vị`, align: 'gap' }
+          ]
+        }
+      ],
+
+      E: [
+        {
+          id: 'E1',
+          num: `Câu 1`,
+          ref: `Mục 9.1, Bảng 35`,
+          text: `Tối ưu hóa Hệ thống CPB (Circuit Optimization)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E1_1',
+              label: `1.1. Đơn vị có thực hiện tối ưu hóa hệ thống mạch CPB thường quy theo hướng tiếp cận tương tự MiECC (giảm tối đa chiều dài dây & thể tích mồi, dùng bề mặt phủ sinh học, bơm ly tâm, quản lý máu hút tối ưu) để giảm pha loãng máu và mất máu không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có, áp dụng tối ưu hóa hệ thống CPB`, align: 'full' },
+                { value: 'no', label: `Không áp dụng`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E1_2',
+              label: `1.2. Đối với phẫu thuật bắc cầu động mạch vành (CABG), đơn vị có cân nhắc triển khai hệ thống tuần hoàn ngoài cơ thể ít xâm lấn (MiECC) thay cho CPB quy ước để giảm nguy cơ rung nhĩ mới khởi phát sau mổ không?`,
+              type: 'radio',
+              options: [
+                { value: 'miecc', label: `Có cân nhắc sử dụng MiECC cho bệnh nhân CABG`, align: 'full' },
+                { value: 'conventional', label: `Vẫn dùng CPB kinh điển tiêu chuẩn cho tất cả các ca CABG`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E2',
+          num: `Câu 2`,
+          ref: `Mục 9.2, Bảng 36`,
+          text: `Quản lý Dịch tráng Hệ thống CPB (Priming Volume)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E2_1',
+              label: `2.1. Đơn vị có thường quy thực hiện tối giản thể tích dịch mồi kết hợp kỹ thuật mồi máu tự thân ngược dòng/xuôi dòng (RAP/AAP) như một phần của chương trình bảo tồn máu nhằm giảm truyền khối hồng cầu không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có, luôn tối thiểu hóa thể tích tráng và áp dụng tráng máu tự thân`, align: 'full' },
+                { value: 'no', label: `Chỉ dùng dịch tráng tiêu chuẩn, không tráng máu tự thân`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E2_2',
+              label: `2.2. Đơn vị có ưu tiên sử dụng dịch tinh thể cân bằng (PlasmaLyte, Ringer acetate/lactate...) thay cho NaCl 0,9% để mồi máy và chủ động duy trì pH máu trong ngưỡng 7,35–7,45, tránh toan tăng clo máu không?`,
+              type: 'radio',
+              options: [
+                { value: 'balanced', label: `Có, ưu tiên dịch tinh thể cân bằng`, align: 'full' },
+                { value: 'nacl', label: `Không (vẫn dùng NaCl 0,9% là chủ yếu)`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E2_3',
+              label: `2.3. Việc bổ sung các thuốc vào dịch mồi (heparin, bicarbonate, canxi, albumin, thuốc khác...) có được cá thể hóa theo đặc điểm từng bệnh nhân và trao đổi thống nhất giữa KTV chạy máy và bác sĩ gây mê/phẫu thuật viên không?`,
+              type: 'radio',
+              options: [
+                { value: 'individualized', label: `Luôn cá thể hóa và có sự thống nhất của ê-kíp`, align: 'full' },
+                { value: 'fixed', label: `Pha thuốc vào dịch tráng theo công thức cố định chung`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E3',
+          num: `Câu 3`,
+          ref: `Mục 9.3, Bảng 37`,
+          text: `Quản lý Heparin trong CPB (Heparin Administration)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E3_1',
+              label: `3.1. Đơn vị có cân nhắc áp dụng quản lý chống đông heparin và trung hòa protamine cá thể hóa (dùng thiết bị Hepcon HMS, đo nồng độ heparin hoặc mô hình tính toán cá thể hóa) nhằm giảm rối loạn đông máu và chảy máu sau mổ không?`,
+              type: 'radio',
+              options: [
+                { value: 'individualized', label: `Có cân nhắc/áp dụng quản lý cá thể hóa`, align: 'full' },
+                { value: 'weight_based', label: `Sử dụng liều Heparin/Protamine tính theo cân nặng tiêu chuẩn`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E3_2',
+              label: `3.2. Đơn vị có thực hiện xét nghiệm ACT định kỳ đúng khoảng thời gian quy định (ví dụ mỗi 30 phút trong CPB, mục tiêu ACT > 480 giây với mạch không phủ/có hút cardiotomy) và bổ sung heparin kịp thời theo phác đồ bệnh viện không?`,
+              type: 'radio',
+              options: [
+                { value: 'periodic', label: `Có, đo ACT định kỳ và điều chỉnh liều Heparin tương ứng`, align: 'full' },
+                { value: 'start_end', label: `Chỉ đo ACT ở đầu/cuối ca mổ, không chỉnh liều trung gian`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E4',
+          num: `Câu 4`,
+          ref: `Mục 9.3, Bảng 38`,
+          text: `Quản lý Protamine (Protamine Administration)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E4_1',
+              label: `4.1. Khi trung hòa heparin sau cai máy CPB, đơn vị có áp dụng tỷ lệ liều protamine trên heparin nhỏ hơn 1,0 (< 1,0, ví dụ 0,6–0,8 : 1 so với liều khởi đầu hoặc tính theo heparin tồn dư) để tránh quá liều protamine không?`,
+              type: 'radio',
+              options: [
+                { value: 'lt_1', label: `Có, duy trì tỷ lệ Protamine : Heparin < 1,0`, align: 'full' },
+                { value: 'ge_1', label: `Không, duy trì tỷ lệ Protamine : Heparin ≥ 1,0 hoặc cao hơn`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E4_2',
+              label: `4.2. Đơn vị có cân nhắc tính liều protamine cá thể hóa (dùng Hepcon, mô hình tính toán độ thanh thải heparin theo thời gian/BSA, định chuẩn từng bước, hoặc kiểm tra heparin tồn dư bằng TEG/ROTEM-heparinase) thay vì cho liều cố định hay bổ sung mù không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có`, align: 'full' },
+                { value: 'no', label: `Không`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E4_3',
+              label: `4.3. Tại thời điểm bắt đầu truyền protamine (được thông báo bằng giao tiếp vòng kín), ê-kíp phẫu thuật – chạy máy có ngưng ngay việc hút máu phẫu trường (cardiotomy suction) vào mạch CPB không?`,
+              type: 'radio',
+              options: [
+                { value: 'stop', label: `Có, dừng hút cardiotomy ngay khi bắt đầu cho Protamine`, align: 'full' },
+                { value: 'continue', label: `Vẫn tiếp tục hút cardiotomy trong/sau khi truyền Protamine`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E5',
+          num: `Câu 5`,
+          ref: `Mục 9.3, Bảng 39`,
+          text: `Thuốc Chống đông Thay thế khi có Giảm tiểu cầu do Heparin (HIT): Đối với bệnh nhân mắc HIT type 2 cấp tính cần phẫu thuật tim khẩn cấp, Trung tâm/Khoa cân nhắc lựa chọn thuốc chống đông hàng đầu (first-line) nào?`,
+          type: 'radio',
+          options: [
+            { value: 'bivalirudin', label: `Cân nhắc Bivalirudin làm lựa chọn hàng đầu`, align: 'full' },
+            { value: 'other_drug', label: `Không có sẵn Bivalirudin / Dùng thuốc chống đông thay thế khác (ghi rõ)`, hasOther: true, align: 'gap' }
+          ]
+        },
+        {
+          id: 'E6',
+          num: `Câu 6`,
+          ref: `Mục 9.4, Bảng 40`,
+          text: `Kiểm soát Huyết áp Trung bình (MAP) trong CPB`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E6_1',
+              label: `6.1. Mức MAP mục tiêu tiêu chuẩn được duy trì bằng thuốc co/giãn mạch trong CPB (sau khi đã đảm bảo độ sâu gây mê và lưu lượng dòng bơm) là bao nhiêu?`,
+              type: 'radio',
+              options: [
+                { value: '50_80', label: `Duy trì MAP trong khoảng 50–80 mmHg`, align: 'full' },
+                { value: 'outside', label: `Duy trì ở mức thấp hơn 50 mmHg hoặc cao hơn 80 mmHg`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E6_2',
+              label: `6.2. Đơn vị có cân nhắc đặt mục tiêu MAP dựa trên dữ liệu tự điều hòa tuần hoàn não (cerebral autoregulation) cá thể hóa đo ở điều kiện thông khí bình thường (normocapnic) trước CPB không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có cân nhắc áp dụng khi có đủ nhân lực/thiết bị`, align: 'full' },
+                { value: 'no', label: `Chưa áp dụng`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E6_3',
+              label: `6.3. Xử trí Hội chứng Liệt mạch (Vasoplegic Syndrome) trong CPB tại Trung tâm/Khoa được thực hiện theo phác đồ nào? (Có thể chọn nhiều đáp án nếu áp dụng theo từng bậc xử trí)`,
+              type: 'checkbox',
+              multi: true,
+              options: [
+                { value: 'tier1', label: `Bậc 1 (Ưu tiên đầu tay): Sử dụng chất chủ vận alpha-1 adrenergic (norepinephrine, phenylephrine) và/hoặc Vasopressin` },
+                { value: 'tier2', label: `Bậc 2 (Liệt mạch kháng trị với vận mạch tiêu chuẩn trong/sau CPB): Cân nhắc dùng đơn độc hoặc phối hợp Xanh Methylene (Methylene blue) / Terlipressin` },
+                { value: 'other', label: `Khác (vui lòng ghi rõ)`, hasOther: true }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E7',
+          num: `Câu 7`,
+          ref: `Mục 9.5, Bảng 41`,
+          text: `Quản lý Lưu lượng Dòng Bơm CPB (Pump Flow Management)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E7_1',
+              label: `7.1. Trước khi bắt đầu mỗi ca chạy máy CPB, KTV có tính toán và ghi nhận rõ lưu lượng bơm lý thuyết (ví dụ 2,2–2,8 L/phút/m²) dựa trên diện tích bề mặt cơ thể (BSA) và mức nhiệt độ mục tiêu dự kiến không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có, xác định dựa trên BSA và mức độ hạ nhiệt độ dự kiến`, align: 'full' },
+                { value: 'no', label: `Không tính toán trước dựa trên BSA và độ hạ nhiệt`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E7_2',
+              label: `7.2. Trong quá trình chạy máy CPB, đơn vị có đánh giá và điều chỉnh lưu lượng bơm dựa trên tổng hòa các chỉ số oxy hóa và chuyển hóa mô (SvO2, O2ER, NIRS/rScO2, VCO2, VCO2/VO2, lactate động mạch) thay vì chỉ nhìn lưu lượng lý thuyết không?`,
+              type: 'radio',
+              options: [
+                { value: 'multi', label: `Có cân nhắc đánh giá đa thông số oxy hóa và chuyển hóa`, align: 'full' },
+                { value: 'some', label: `Chỉ đánh giá được một số thông số`, align: 'partial' },
+                { value: 'none', label: `Không đánh giá các thông số chuyển hóa này`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E7_3',
+              label: `7.3. Trung tâm/Khoa có duy trì mức phân phối oxy tối thiểu (DO2i) ở mức ≥ 280 mL/phút/m² trong suốt giai đoạn chạy máy đẳng nhiệt để giảm nguy cơ tổn thương thận cấp (AKI) giai đoạn 1 không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có, luôn duy trì mức DO2i ≥ 280 mL/phút/m²`, align: 'full' },
+                { value: 'no', label: `Chưa áp dụng kiểm soát chỉ số DO2i tối thiểu này`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E8',
+          num: `Câu 8`,
+          ref: `Mục 9.6, Bảng 42`,
+          text: `Tưới máu Nảy nhịp vs. Không nảy nhịp (Pulsatile vs. Non-pulsatile Flow)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E8_1',
+              label: `8.1. Trung tâm/Khoa có cân nhắc áp dụng tưới máu nảy nhịp (Pulsatile perfusion) để cải thiện tưới máu thận và giảm tổn thương thận sau mổ, đặc biệt ở bệnh nhân nguy cơ cao không?`,
+              type: 'radio',
+              options: [
+                { value: 'pulsatile', label: `Có cân nhắc áp dụng tưới máu nảy nhịp`, align: 'full' },
+                { value: 'non_pulsatile', label: `Chỉ dùng dòng chảy liên tục (Non-pulsatile) tiêu chuẩn`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E8_2',
+              label: `8.2. Đối với bệnh nhân đã có bóng đối xung ĐMC (IABP) trước mổ, đơn vị có cân nhắc duy trì chế độ kích nhịp nội tại (internal trigger) của IABP trong lúc chạy máy CPB (khi đã lắp đường đo MAP động mạch đùi phía dưới bóng) không?`,
+              type: 'radio',
+              options: [
+                { value: 'keep', label: `Có cân nhắc duy trì nhịp bóng IABP trong mổ`, align: 'full' },
+                { value: 'stop', label: `Tắt hoặc dừng IABP khi vào CPB`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E9',
+          num: `Câu 9`,
+          ref: `Mục 9.7, Bảng 43`,
+          text: `Tưới máu Định hướng Mục tiêu (Goal-Directed Perfusion – GDP)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E9_1',
+              label: `9.1. Đơn vị có triển khai thường quy chiến lược tưới máu hướng đích (GDP – tối ưu hóa lưu lượng bơm và Hb để giữ DO2 vượt ngưỡng tới hạn) nhằm phòng ngừa AKI sớm sau mổ không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có áp dụng quy trình GDP`, align: 'full' },
+                { value: 'no', label: `Không áp dụng GDP`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E9_2',
+              label: `9.2. Khi thực hành GDP, đơn vị có theo dõi và chủ động can thiệp ngay (tăng lưu lượng bơm, kiểm soát pha loãng máu/siêu lọc/truyền máu khi cần) để giới hạn mức tụt sâu nhất (nadir DO2) và tổng thời gian DO2 dưới ngưỡng không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có, kiểm soát chặt chẽ mức đáy và thời gian DO2 thấp`, align: 'full' },
+                { value: 'no', label: `Chưa kiểm soát`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E9_3',
+              label: `9.3. Trong giai đoạn CPB đẳng nhiệt (Normothermic CPB), Trung tâm/Khoa có cân nhắc duy trì GDP với ngưỡng dưới của DO2i trong khoảng 280–300 mL/phút/m² không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có duy trì DO2i từ 280–300 mL/phút/m²`, align: 'full' },
+                { value: 'no', label: `Không duy trì ngưỡng này`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E10',
+          num: `Câu 10`,
+          ref: `Mục 9.8, Bảng 44`,
+          text: `Dẫn lưu Tĩnh mạch Hỗ trợ (Assisted Drainage)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E10_1',
+              label: `10.1. Khi thực hiện hỗ trợ hồi lưu tĩnh mạch bằng chân không (VAVD) hoặc bơm ly tâm (KAVD), đơn vị có chỉ sử dụng loại bình chứa vỏ cứng được nhà sản xuất phê duyệt cho VAVD (có van xả áp lực an toàn tích hợp) không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có sử dụng bình chứa chuyên dụng`, align: 'full' },
+                { value: 'no', label: `Không sử dụng / Không áp dụng VAVD/KAVD`, align: 'na' }
+              ]
+            },
+            {
+              id: 'E10_2',
+              label: `10.2. Khi áp dụng VAVD hoặc KAVD, đơn vị có luôn gắn cảm biến theo dõi liên tục áp lực âm trên đường tĩnh mạch/bình chứa (có cài đặt giới hạn cảnh báo áp lực dương và âm) không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có theo dõi liên tục áp lực âm`, align: 'full' },
+                { value: 'no', label: `Không theo dõi áp lực âm / Không áp dụng`, align: 'na' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E11',
+          num: `Câu 11`,
+          ref: `Mục 9.9, Bảng 45`,
+          text: `Quản lý Truyền máu trong CPB (Transfusion Management)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'E11_1',
+              label: `11.1. Trong quá trình chạy máy CPB, đơn vị có áp dụng ngưỡng bắt buộc truyền khối hồng cầu (PRBC) khi HCT giảm xuống dưới 18% (Hb < 6,0 g/dL) không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Luôn chỉ định truyền PRBCs khi HCT < 18%`, align: 'full' },
+                { value: 'no', label: `Không áp dụng ngưỡng cố định này`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'E11_2',
+              label: `11.2. Khi bệnh nhân có tình trạng kháng heparin do thiếu hụt antithrombin (AT) trong/trước CPB, đơn vị xử trí như thế nào?`,
+              type: 'radio',
+              options: [
+                { value: 'at_conc', label: `Sử dụng chế phẩm Antithrombin cô đặc làm lựa chọn đầu tay`, align: 'full' },
+                { value: 'ffp', label: `Sử dụng Huyết tương tươi đông lạnh (FFP) làm lựa chọn thay thế do không có sẵn Antithrombin cô đặc`, align: 'partial' },
+                { value: 'heparin_only', label: `Không có quy trình bổ sung Antithrombin cô đặc hay FFP chuyên biệt (chỉ tăng liều heparin)`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'E12',
+          num: `Câu 12`,
+          ref: `Mục 9.10, Bảng 46`,
+          text: `Quản lý thuốc mê trong CPB`,
+          note: `Đánh dấu 1 ô cho mỗi hàng`,
+          type: 'matrix',
+          cols: [
+            { value: 'yes', label: `Có`, align: 'full' },
+            { value: 'no', label: `Không`, align: 'gap' }
+          ],
+          rows: [
+            { id: 'E12_1', label: `12.1. Khi duy trì mê bằng thuốc mê bốc hơi qua máy CPB, đơn vị có theo dõi nồng độ khí mê tại cổng thải (oxygenator exhaust) bằng máy phân tích khí để kiểm soát nồng độ mê thực tế không?` },
+            { id: 'E12_2', label: `12.2. Khi cấp thuốc mê bốc hơi vào đường khí quét của máy CPB, đơn vị có sử dụng bình bốc hơi (vaporizer) và hệ thống kết nối chuyên dụng đã được nhà sản xuất phê duyệt, lắp đặt đúng kỹ thuật không?` },
+            { id: 'E12_3', label: `12.3. Khi duy trì mê bằng thuốc mê tĩnh mạch và opioid (không phải remifentanil) trong CPB, bác sĩ gây mê có duy trì liều tối thiểu bằng liều trước CPB (có hiệu chỉnh theo độ sâu mê/nhiệt độ, tránh giảm liều quá mức gây thức tỉnh) không?` }
+          ]
+        },
+        {
+          id: 'E13',
+          num: `Câu 13`,
+          ref: `Mục 9.10, Bảng 46`,
+          text: `Đơn vị có ưu tiên sử dụng thuốc giãn cơ không khử cực tác dụng ngắn/trung bình (rocuronium, atracurium, cisatracurium) trước CPB, đặc biệt trong phác đồ fast-track/hồi phục sớm để tránh tồn dư giãn cơ và nguy cơ thức tỉnh không?`,
+          type: 'radio',
+          options: [
+            { value: 'yes', label: `Có`, align: 'full' },
+            { value: 'no', label: `Không`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'E14',
+          num: `Câu 14`,
+          ref: `Mục 9.10, Bảng 46`,
+          text: `Khi hóa giải giãn cơ để rút nội khí quản (đặc biệt trong phác đồ rút ống sớm/fast-track), đơn vị có áp dụng quy trình chuẩn có theo dõi giãn cơ định lượng (TOF ratio) hướng dẫn sử dụng thuốc hóa giải (sugammadex/neostigmine) không?`,
+          type: 'radio',
+          options: [
+            { value: 'yes', label: `Có`, align: 'full' },
+            { value: 'no', label: `Không`, align: 'gap' }
+          ]
+        }
+      ],
+
+      F: [
+        {
+          id: 'F1',
+          num: `Câu 1`,
+          ref: `Mục 9.11, Bảng 48`,
+          text: `Khi bệnh nhân xuất hiện hội chứng cung lượng tim thấp (LCOS) trong và ngay sau CPB, đơn vị có phác đồ chuẩn sử dụng thuốc tăng co bóp cơ tim (dobutamine, milrinone, epinephrine...) và/hoặc vận mạch làm điều trị đầu tay không?`,
+          type: 'radio',
+          options: [
+            { value: 'inotropes_vaso', label: `Có, ưu tiên sử dụng thuốc tăng co bóp cơ tim (Inotropes) và/hoặc thuốc co mạch (Vasopressors)`, align: 'full' },
+            { value: 'other', label: `Lựa chọn nhóm thuốc hoặc chiến lược khác (ghi rõ)`, hasOther: true, align: 'partial' }
+          ]
+        },
+        {
+          id: 'F2',
+          num: `Câu 2`,
+          ref: `Mục 9.11, Bảng 48`,
+          text: `Đối với bệnh nhân có LVEF giảm nặng (ví dụ LVEF ≤ 35–40%) chuẩn bị phẫu thuật bắc cầu động mạch vành (CABG) đơn thuần, đơn vị có cân nhắc dùng levosimendan chu phẫu để dự phòng LCOS không?`,
+          type: 'radio',
+          options: [
+            { value: 'yes', label: `Có`, align: 'full' },
+            { value: 'no', label: `Không / Không có sẵn thuốc tại đơn vị`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'F3',
+          num: `Câu 3`,
+          ref: `Mục 9.12, Bảng 49`,
+          text: `Quản lý Máu Mất Trung thất (Shed Mediastinal Blood – SMB)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'F3_1',
+              label: `3.1. Để hạn chế hoạt hóa đông máu, tan máu, tắc mạch mỡ và phản ứng viêm, đơn vị có cân nhắc loại bỏ (hút thải riêng, không truyền lại trực tiếp) máu chảy trung thất (SMB) chưa xử lý (khi thể tích ít) không?`,
+              type: 'radio',
+              options: [
+                { value: 'discard', label: `Có, cân nhắc loại bỏ máu trung thất, không truyền lại trực tiếp`, align: 'full' },
+                { value: 'reinfuse_raw', label: `Thu hồi và truyền lại trực tiếp không qua xử lý`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F3_2',
+              label: `3.2. Khi cần thu hồi truyền lại máu trung thất (SMB), đơn vị có sử dụng hệ thống lọc rửa hồng cầu tự thân (Cell Saver) và lọc thứ cấp trước khi truyền lại cho người bệnh thay vì hút trực tiếp vào mạch CPB không?`,
+              type: 'radio',
+              options: [
+                { value: 'cell_saver', label: `Có, xử lý qua máy thu hồi hồng cầu (Cell Saver) và lọc thứ cấp`, align: 'full' },
+                { value: 'no_cell_saver', label: `Không dùng máy thu hồi máu/lọc thứ cấp`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'F4',
+          num: `Câu 4`,
+          ref: `Mục 9.13, Bảng 50`,
+          text: `Sẵn sàng thiết lập CPB Khẩn cấp`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'F4_1',
+              label: `4.1. Đơn vị có luôn duy trì một hệ thống CPB sẵn sàng được thiết lập (set-up CPB circuit) cho các thủ thuật khẩn cấp không?`,
+              type: 'radio',
+              options: [
+                { value: '24_7', label: `Luôn có sẵn hệ thống CPB sẵn sàng 24/7`, align: 'full' },
+                { value: 'on_case', label: `Chỉ chuẩn bị khi có ca mổ`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F4_2',
+              label: `4.2. Sau khi bệnh nhân đã rút khỏi hệ thống CPB, hệ thống CPB có được duy trì hoạt động (tuần hoàn vòng kín, giữ đoạn dây vô khuẩn và chuẩn bị phương án heparin hóa lại khẩn cấp) cho đến tận khi phẫu thuật viên đóng xong lồng ngực không?`,
+              type: 'radio',
+              options: [
+                { value: 'keep_until_close', label: `Có, duy trì hệ thống CPB hoạt động cho đến khi đóng xong lồng ngực`, align: 'full' },
+                { value: 'tear_down', label: `Tháo/hủy hệ thống CPB ngay sau khi rút máy thành công`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F4_3',
+              label: `4.3. Có luôn sẵn sàng hệ thống máy, bộ dây tiêu hao và nhân sự vận hành ECLS/VA-ECMO 24/7 để hỗ trợ tuần hoàn khẩn cấp khi bệnh nhân suy tim không thể cai máy hoặc sốc tim sau mổ không?`,
+              type: 'radio',
+              options: [
+                { value: 'ecls_24_7', label: `Hệ thống ECLS luôn sẵn sàng túc trực 24/7`, align: 'full' },
+                { value: 'no_ecls', label: `Không có sẵn ECLS thường trực`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'F5',
+          num: `Câu 5`,
+          ref: `Mục 10.2, Bảng 51`,
+          text: `Chiến lược Tưới máu trong Phẫu thuật Quai Động mạch chủ`,
+          archToggle: true,
+          type: 'compound',
+          parts: [
+            {
+              id: 'F5_1',
+              label: `5.1. Trong phẫu thuật động mạch chủ có liên quan quai ĐMC (ví dụ bóc tách ĐMC týp A, phình quai ĐMC), đơn vị ưu tiên đường đặt cannula cấp máu nào?`,
+              type: 'radio',
+              options: [
+                { value: 'antegrade', label: `Ưu tiên đặt cannula động mạch xuôi dòng (động mạch nách, thân cánh tay đầu, động mạch cảnh...)`, align: 'full' },
+                { value: 'femoral', label: `Ưu tiên đặt cannula ngược dòng qua động mạch đùi`, align: 'gap' },
+                { value: 'flexible', label: `Tùy thuộc giải phẫu/bệnh lý từng ca (linh hoạt xuôi dòng hoặc ngược dòng)`, align: 'partial' }
+              ]
+            },
+            {
+              id: 'F5_2',
+              label: `5.2. Trong tất cả các ca phẫu thuật quai ĐMC có ngừng tuần hoàn hạ thân nhiệt (HCA), đơn vị có đo đồng thời nhiệt độ vòm họng (nasopharyngeal) và nhiệt độ trung tâm (trực tràng/bàng quang) (kèm giới hạn chênh nhiệt bộ trao đổi nhiệt–máu ≤ 10°C) không?`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Có, áp dụng thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'no', label: `Không áp dụng`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F5_3',
+              label: `5.3. Trong phẫu thuật thay/tạo hình quai động mạch chủ, đơn vị có ưu tiên chiến lược ngừng tuần hoàn hạ thân nhiệt trung bình (MHCA: 20,1–28°C) kết hợp tưới máu não xuôi dòng chọn lọc (ACP) thay vì hạ thân nhiệt sâu đơn thuần (DHCA ≤ 20°C) không?`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Có, áp dụng thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'no', label: `Không áp dụng`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F5_4',
+              label: `5.4. Trong phẫu thuật động mạch chủ phức tạp/quai ĐMC, đơn vị có cân nhắc sử dụng đặt cannula động mạch nách phải (trực tiếp hoặc qua graft nối bên 8 mm) để vừa tưới máu hệ thống xuôi dòng vừa thuận tiện chuyển sang ACP không?`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Có, áp dụng thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'no', label: `Không áp dụng`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F5_5',
+              label: `5.5. Trong các phẫu thuật quai động mạch chủ phức tạp (đặc biệt thời gian ngừng tuần hoàn dự kiến > 30–40 phút), đơn vị có áp dụng tưới máu não xuôi dòng chọn lọc (uACP hoặc bACP) với kiểm soát lưu lượng và áp lực tưới máu não chặt chẽ không?`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Có, áp dụng thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'no', label: `Không áp dụng`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F5_6',
+              label: `5.6. Trong mọi ca phẫu thuật quai động mạch chủ hoặc ngừng tuần hoàn hạ thân nhiệt (HCA/DHCA), đơn vị có gắn cảm biến NIRS cả hai bên trán (bilateral NIRS) để phát hiện sớm mất cân xứng tưới máu não (ví dụ khi uACP ở BN khuyết đa giác Willis) không?`,
+              type: 'radio',
+              options: [
+                { value: 'routine', label: `Có, áp dụng thường quy`, align: 'full' },
+                { value: 'selective', label: `Tùy ca / Chọn lọc`, align: 'partial' },
+                { value: 'no', label: `Không áp dụng`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'F6',
+          num: `Câu 6`,
+          ref: `Mục 10.3, Bảng 52`,
+          text: `Đối với bệnh nhân người lớn chạy máy CPB có hạ thân nhiệt nhẹ đến trung bình (như 24–34°C), đơn vị có áp dụng chiến lược quản lý thăng bằng kiềm–toan kiểu Alpha-stat (không hiệu chỉnh khí máu theo nhiệt độ) để bảo toàn tự điều hòa mạch não không?`,
+          type: 'radio',
+          options: [
+            { value: 'alpha_stat', label: `Có cân nhắc áp dụng chiến lược Alpha-stat`, align: 'full' },
+            { value: 'ph_stat', label: `Áp dụng chiến lược pH-stat hoặc không theo phác đồ Alpha-stat cố định`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'F7',
+          num: `Câu 7`,
+          ref: `Mục 11.1, Bảng 54`,
+          text: `Trước khi tiến hành cai máy CPB, ê-kíp (gây mê – phẫu thuật – chạy máy) có thực hiện rà soát theo Bảng kiểm cai máy (Weaning checklist: nhiệt độ, nhịp tim, thông khí máy thở đã bật, khí máu/điện giải, đuổi khí qua TOE, thuốc vận mạch sẵn sàng...) không?`,
+          type: 'radio',
+          options: [
+            { value: 'always', label: `Có, luôn sử dụng bảng kiểm trước khi cai CPB`, align: 'full' },
+            { value: 'habit', label: `Không sử dụng bảng kiểm (thực hiện theo thói quen/kinh nghiệm cá nhân)`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'F8',
+          num: `Câu 8`,
+          ref: `Mục 11.2, Bảng 55`,
+          text: `Quản lý các ca khó rút/cai CPB (Difficult Weaning)`,
+          type: 'compound',
+          parts: [
+            {
+              id: 'F8_1',
+              label: `8.1. Khi gặp tình huống cai máy CPB khó khăn (difficult weaning), đơn vị có quy trình tiếp cận đa chuyên khoa có hệ thống (tối ưu tiền/hậu gánh & nhịp tim → đánh giá bất thường cấu trúc/chức năng bằng TOE → quyết định sửa chữa phẫu thuật / thuốc / hỗ trợ cơ học...) không?`,
+              type: 'radio',
+              options: [
+                { value: 'mdt_protocol', label: `Có, luôn phối hợp đa chuyên khoa và có quy trình riêng`, align: 'full' },
+                { value: 'independent', label: `Quyết định độc lập bởi kíp mổ/gây mê hoặc chưa có quy trình chuẩn`, align: 'gap' }
+              ]
+            },
+            {
+              id: 'F8_2',
+              label: `8.2. Trong các tình huống cai máy CPB khó khăn sau khi đã loại trừ nguyên nhân cấu trúc có thể sửa chữa, đơn vị có cân nhắc chỉ định sớm thiết bị hỗ trợ tuần hoàn cơ học tạm thời (IABP, VA-ECMO/ECLS, bơm vi trục) không?`,
+              type: 'radio',
+              options: [
+                { value: 'yes', label: `Có cân nhắc sử dụng hỗ trợ tuần hoàn cơ học ngắn hạn (IABP, ECMO/ECLS)`, align: 'full' },
+                { value: 'no', label: `Không áp dụng / Không có sẵn thiết bị`, align: 'gap' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'F9',
+          num: `Câu 9`,
+          ref: `Mục 9.9 / Bảo tồn máu`,
+          text: `Vào cuối mỗi cuộc chạy máy CPB, đơn vị có thực hiện thường quy việc thu hồi và truyền trả lại thể tích máu tồn dư (RBV) còn lại trong bộ dây/bình chứa CPB cho người bệnh như một phần chương trình bảo tồn máu không?`,
+          type: 'radio',
+          options: [
+            { value: 'routine', label: `Có, thực hiện thường quy`, align: 'full' },
+            { value: 'selective', label: `Chỉ thực hiện chọn lọc`, align: 'partial' },
+            { value: 'none', label: `Không thực hiện`, align: 'gap' }
+          ]
+        },
+        {
+          id: 'F10',
+          num: `Câu 10`,
+          ref: `Mục 9.9 / Bảo tồn máu`,
+          text: `Trước khi truyền trả máu tồn dư của mạch CPB cho người bệnh, đơn vị có cân nhắc xử lý máu tồn dư (bằng siêu lọc hemoconcentrator hoặc rửa qua Cell Saver) để tăng nồng độ Hb và loại bỏ dịch thừa/heparin/Hb tự do không?`,
+          type: 'radio',
+          options: [
+            { value: 'processed', label: `Có, xử lý qua siêu lọc hoặc Cell Saver`, align: 'full' },
+            { value: 'direct', label: `Không (truyền trả trực tiếp không qua siêu lọc/rửa)`, align: 'gap' }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      activeSection: 'intro',
+      filterUnanswered: false,
+      letterExpanded: false,
+      answers: {},
+      otherTexts: {},
+      notes: {},
+      openNotes: {},
+      lastSavedAt: null
+    };
+
+    let persistTimer = null;
+
+    function createDefaultState() {
+      return {
+        activeSection: 'intro',
+        filterUnanswered: false,
+        letterExpanded: false,
+        answers: {},
+        otherTexts: {},
+        notes: {},
+        openNotes: {},
+        lastSavedAt: null
+      };
+    }
+
+    async function persistStateNow() {
+      appState.lastSavedAt = new Date().toISOString();
+      const saveVal = document.getElementById('kpi-save-val');
+      const saveCap = document.getElementById('kpi-save-cap');
+      if (saveVal) saveVal.textContent = `Đã lưu`;
+      if (saveCap) {
+        const t = new Date(appState.lastSavedAt);
+        saveCap.textContent = `Cập nhật lúc ${t.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          if (saveCap) saveCap.textContent = `Lỗi đồng bộ phiên (${err.message || 'unknown'})`;
+        }
+      }
+    }
+
+    function schedulePersist() {
+      const saveVal = document.getElementById('kpi-save-val');
+      if (saveVal) saveVal.textContent = `Đang lưu…`;
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(function () {
+        persistStateNow();
+      }, 220);
+    }
+
+    // =========================================================================
+    // COMPLETION & EACTS 2024 ALIGNMENT SCORING
+    // =========================================================================
+    function isFieldValuePresent(val) {
+      if (val === undefined || val === null) return false;
+      if (Array.isArray(val)) return val.length > 0;
+      return String(val).trim().length > 0;
+    }
+
+    function getUnitStatsForQuestion(q) {
+      // Returns { totalUnits, answeredUnits, alignSum, alignCount }
+      let totalUnits = 0;
+      let answeredUnits = 0;
+      let alignSum = 0;
+      let alignCount = 0;
+
+      if (q.id === 'F5' && appState.answers['F5_na'] === true) {
+        return { totalUnits: 1, answeredUnits: 1, alignSum: 0, alignCount: 0, isNA: true };
+      }
+
+      if (q.type === 'consent') {
+        totalUnits = 1;
+        if (isFieldValuePresent(appState.answers[q.id])) answeredUnits = 1;
+        return { totalUnits, answeredUnits, alignSum, alignCount };
+      }
+
+      if (q.type === 'radio' || q.type === 'checkbox') {
+        totalUnits = 1;
+        const val = appState.answers[q.id];
+        if (isFieldValuePresent(val)) {
+          answeredUnits = 1;
+          if (q.type === 'radio' && q.options) {
+            const opt = q.options.find(function (o) { return o.value === val; });
+            if (opt && opt.align && opt.align !== 'na') {
+              alignCount += 1;
+              if (opt.align === 'full') alignSum += 1;
+              else if (opt.align === 'partial') alignSum += 0.5;
+            }
+          } else if (q.type === 'checkbox' && q.id === 'A4' && Array.isArray(val)) {
+            alignCount += 1;
+            if (val.includes('full_qms') || val.includes('dept_sop')) alignSum += 1;
+            else if (val.includes('partial') || val.includes('building') || val.includes('hosp_sop')) alignSum += 0.5;
+          }
+        }
+        return { totalUnits, answeredUnits, alignSum, alignCount };
+      }
+
+      if (q.type === 'fields' && q.fields) {
+        totalUnits = q.fields.length;
+        q.fields.forEach(function (f) {
+          if (isFieldValuePresent(appState.answers[f.id])) answeredUnits += 1;
+        });
+        return { totalUnits, answeredUnits, alignSum, alignCount };
+      }
+
+      if (q.type === 'mortality') {
+        totalUnits = 1;
+        if (appState.answers['X8_nodata'] === true || isFieldValuePresent(appState.answers['X8_rate'])) {
+          answeredUnits = 1;
+        }
+        return { totalUnits, answeredUnits, alignSum, alignCount };
+      }
+
+      if (q.type === 'matrix' && q.rows) {
+        totalUnits = q.rows.length;
+        q.rows.forEach(function (r) {
+          const val = appState.answers[r.id];
+          if (isFieldValuePresent(val)) {
+            answeredUnits += 1;
+            const col = q.cols.find(function (c) { return c.value === val; });
+            if (col && col.align && col.align !== 'na') {
+              alignCount += 1;
+              if (col.align === 'full') alignSum += 1;
+              else if (col.align === 'partial') alignSum += 0.5;
+            }
+          }
+        });
+        return { totalUnits, answeredUnits, alignSum, alignCount };
+      }
+
+      if (q.type === 'compound' && q.parts) {
+        totalUnits = q.parts.length;
+        q.parts.forEach(function (p) {
+          const val = appState.answers[p.id];
+          if (isFieldValuePresent(val)) {
+            answeredUnits += 1;
+            if (p.type === 'radio' && p.options) {
+              const opt = p.options.find(function (o) { return o.value === val; });
+              if (opt && opt.align && opt.align !== 'na') {
+                alignCount += 1;
+                if (opt.align === 'full') alignSum += 1;
+                else if (opt.align === 'partial') alignSum += 0.5;
+              }
+            }
+          }
+        });
+        return { totalUnits, answeredUnits, alignSum, alignCount };
+      }
+
+      return { totalUnits, answeredUnits, alignSum, alignCount };
+    }
+
+    function getSectionStats(secId) {
+      const qs = QUESTIONS[secId] || [];
+      let total = 0;
+      let answered = 0;
+      let alignSum = 0;
+      let alignCount = 0;
+      const missing = [];
+
+      qs.forEach(function (q) {
+        const st = getUnitStatsForQuestion(q);
+        total += st.totalUnits;
+        answered += st.answeredUnits;
+        alignSum += st.alignSum;
+        alignCount += st.alignCount;
+        if (st.answeredUnits < st.totalUnits) {
+          missing.push({ secId: secId, qId: q.id, num: q.num, label: q.text });
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const alignPct = alignCount > 0 ? Math.round((alignSum / alignCount) * 100) : null;
+      return { total, answered, pct, alignSum, alignCount, alignPct, missing };
+    }
+
+    function getGlobalStats() {
+      const ids = ['intro', 'X', 'A', 'B', 'C', 'D', 'E', 'F'];
+      let total = 0;
+      let answered = 0;
+      let alignSum = 0;
+      let alignCount = 0;
+      let allMissing = [];
+      const bySection = {};
+
+      ids.forEach(function (id) {
+        const s = getSectionStats(id);
+        bySection[id] = s;
+        total += s.total;
+        answered += s.answered;
+        if (id !== 'intro' && id !== 'X') {
+          alignSum += s.alignSum;
+          alignCount += s.alignCount;
+        }
+        allMissing = allMissing.concat(s.missing);
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const alignPct = alignCount > 0 ? Math.round((alignSum / alignCount) * 100) : null;
+      return { total, answered, pct, alignSum, alignCount, alignPct, allMissing, bySection };
+    }
+
+    // =========================================================================
+    // RENDERING HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === undefined || str === null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateKPIsAndNav() {
+      const stats = getGlobalStats();
+
+      // KPI 1: Progress
+      const pVal = document.getElementById('kpi-progress-val');
+      const pBar = document.getElementById('kpi-progress-bar');
+      const pCap = document.getElementById('kpi-progress-cap');
+      const pCard = document.getElementById('kpi-progress-card');
+      if (pVal) pVal.textContent = `${stats.answered} / ${stats.total} (${stats.pct}%)`;
+      if (pBar) {
+        pBar.style.width = `${stats.pct}%`;
+        if (stats.pct === 100) pBar.classList.add('is-ok');
+        else pBar.classList.remove('is-ok');
+      }
+      if (pCard) pCard.setAttribute('data-status', stats.pct === 100 ? 'ok' : '');
+      if (pCap) {
+        if (stats.pct === 100) {
+          pCap.textContent = `Đã hoàn tất toàn bộ câu hỏi`;
+          pCap.className = 'kpi-caption is-ok';
+        } else {
+          pCap.textContent = `Còn ${stats.total - stats.answered} mục chưa trả lời`;
+          pCap.className = 'kpi-caption';
+        }
+      }
+
+      // KPI 2: Center
+      const cVal = document.getElementById('kpi-center-val');
+      const cCap = document.getElementById('kpi-center-cap');
+      const cCard = document.getElementById('kpi-center-card');
+      const centerName = (appState.answers['X2_1'] || '').trim();
+      const regionMap = { bac: 'Miền Bắc', trung: 'Miền Trung', nam: 'Miền Nam' };
+      const region = regionMap[appState.answers['X2_2']] || '';
+      const role = (appState.answers['X1_3'] || '').trim();
+      if (cVal) cVal.textContent = centerName || `Chưa khai báo`;
+      if (cCap) {
+        const parts = [region, role].filter(Boolean);
+        cCap.textContent = parts.length ? parts.join(' · ') : `Vui lòng điền thông tin tại Phần X`;
+      }
+      if (cCard) cCard.setAttribute('data-status', centerName ? 'ok' : '');
+
+      // KPI 3: EACTS Alignment
+      const aVal = document.getElementById('kpi-align-val');
+      const aCap = document.getElementById('kpi-align-cap');
+      const aCard = document.getElementById('kpi-align-card');
+      if (aVal) aVal.textContent = stats.alignPct !== null ? `${stats.alignPct}%` : `—`;
+      if (aCap && aCard) {
+        if (stats.alignPct === null) {
+          aCap.textContent = `Chưa có câu trả lời Phần A–F`;
+          aCap.className = 'kpi-caption';
+          aCard.setAttribute('data-status', '');
+        } else if (stats.alignPct >= 80) {
+          aCap.textContent = `Đạt ngưỡng chuẩn cao (≥ 80%) · ${stats.alignCount} tiêu chí`;
+          aCap.className = 'kpi-caption is-ok';
+          aCard.setAttribute('data-status', 'ok');
+        } else if (stats.alignPct >= 60) {
+          aCap.textContent = `Tương đồng khá (60–79%) · ${stats.alignCount} tiêu chí`;
+          aCap.className = 'kpi-caption';
+          aCard.setAttribute('data-status', 'warn');
+        } else {
+          aCap.textContent = `Cần lưu ý khoảng trống (< 60%) · ${stats.alignCount} tiêu chí`;
+          aCap.className = 'kpi-caption is-alert';
+          aCard.setAttribute('data-status', 'alert');
+        }
+      }
+
+      // Sidebar Nav & Mobile Pills
+      const sideList = document.getElementById('sidebar-nav-list');
+      const mobPills = document.getElementById('mobile-nav-pills');
+      if (sideList) {
+        sideList.innerHTML = SURVEY_SECTIONS.map(function (sec) {
+          const current = appState.activeSection === sec.id ? `aria-current="step"` : '';
+          let badgeHtml = '';
+          if (sec.id === 'summary') {
+            badgeHtml = `<span class="nav-badge ${stats.pct === 100 ? 'is-done' : ''}">${stats.pct}%</span>`;
+          } else {
+            const st = stats.bySection[sec.id];
+            const isDone = st.total > 0 && st.answered === st.total;
+            badgeHtml = `<span class="nav-badge ${isDone ? 'is-done' : ''}">${st.answered}/${st.total}</span>`;
+          }
+          return `
+            <button type="button" class="nav-item" ${current} onclick="jumpToSection('${sec.id}')">
+              <span class="nav-item-text">
+                <span class="nav-item-code">${escapeHtml(sec.code)}</span>
+                <span class="nav-item-label">${escapeHtml(sec.shortTitle)}</span>
+              </span>
+              ${badgeHtml}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (mobPills) {
+        mobPills.innerHTML = SURVEY_SECTIONS.map(function (sec) {
+          const current = appState.activeSection === sec.id ? `aria-current="step"` : '';
+          return `<button type="button" class="mobile-pill" ${current} onclick="jumpToSection('${sec.id}')">${escapeHtml(sec.code)}: ${escapeHtml(sec.shortTitle)}</button>`;
+        }).join('');
+      }
+    }
+
+    function renderRadioOptions(key, options, disabled) {
+      const currentVal = appState.answers[key] || '';
+      const otherText = appState.otherTexts[key] || '';
+      const disAttr = disabled ? 'disabled' : '';
+      return `
+        <div class="options-grid">
+          ${options.map(function (opt) {
+            const checked = currentVal === opt.value;
+            const otherInputHtml = (opt.hasOther && checked) ? `
+              <div class="other-inline-wrap">
+                <label class="field-label" for="other-${key}">Ghi rõ nội dung khác</label>
+                <input type="text" id="other-${key}" class="text-input" value="${escapeHtml(otherText)}"
+                  placeholder="Nhập chi tiết thực hành tại đơn vị..." ${disAttr}
+                  oninput="setOtherText('${key}', this.value)">
+              </div>
+            ` : '';
+            return `
+              <label class="option-row ${checked ? 'is-selected' : ''}">
+                <input type="radio" name="q-${key}" value="${escapeHtml(opt.value)}" ${checked ? 'checked' : ''} ${disAttr}
+                  onchange="setRadioAnswer('${key}', '${escapeHtml(opt.value)}')">
+                <span class="option-content">
+                  <span class="option-label">${escapeHtml(opt.label)}</span>
+                  ${otherInputHtml}
+                </span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderCheckboxOptions(key, options, disabled) {
+      const currentArr = Array.isArray(appState.answers[key]) ? appState.answers[key] : [];
+      const otherText = appState.otherTexts[key] || '';
+      const disAttr = disabled ? 'disabled' : '';
+      return `
+        <div class="options-grid">
+          ${options.map(function (opt) {
+            const checked = currentArr.includes(opt.value);
+            const otherInputHtml = (opt.hasOther && checked) ? `
+              <div class="other-inline-wrap">
+                <label class="field-label" for="other-${key}">Ghi rõ nội dung khác</label>
+                <input type="text" id="other-${key}" class="text-input" value="${escapeHtml(otherText)}"
+                  placeholder="Nhập chi tiết..." ${disAttr}
+                  oninput="setOtherText('${key}', this.value)">
+              </div>
+            ` : '';
+            return `
+              <label class="option-row ${checked ? 'is-selected' : ''}">
+                <input type="checkbox" value="${escapeHtml(opt.value)}" ${checked ? 'checked' : ''} ${disAttr}
+                  onchange="toggleCheckboxAnswer('${key}', '${escapeHtml(opt.value)}', this.checked)">
+                <span class="option-content">
+                  <span class="option-label">${escapeHtml(opt.label)}</span>
+                  ${otherInputHtml}
+                </span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderQuestionCard(q) {
+      const st = getUnitStatsForQuestion(q);
+      const isAnswered = st.answeredUnits === st.totalUnits && st.totalUnits > 0;
+      const isArchNA = (q.id === 'F5' && appState.answers['F5_na'] === true);
+      const noteVal = appState.notes[q.id] || '';
+      const noteOpen = Boolean(appState.openNotes[q.id] || noteVal.trim().length > 0);
+
+      let bodyHtml = '';
+
+      if (q.type === 'consent') {
+        const signVal = appState.answers['V2_sign'] || '';
+        bodyHtml = renderRadioOptions(q.id, q.options, false) + `
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <label class="field-label" for="input-V2-sign">${escapeHtml(q.signLabel)}</label>
+            <input type="text" id="input-V2-sign" class="text-input" value="${escapeHtml(signVal)}"
+              placeholder="Họ và tên / Chữ ký xác nhận..." oninput="setTextAnswer('V2_sign', this.value)">
+          </div>
+        `;
+      } else if (q.type === 'radio') {
+        bodyHtml = renderRadioOptions(q.id, q.options, false);
+        if (q.id === 'V1' && appState.answers['V1'] === 'no') {
+          bodyHtml += `
+            <div class="q-note-box" style="border-left-color: var(--error); background: color-mix(in srgb, var(--error) 8%, var(--background)); color: var(--error);">
+              Lưu ý: Khảo sát này thiết kế riêng cho nhân sự đang trực tiếp tham gia hoặc am hiểu quy trình CPB người lớn tại Trung tâm/Khoa. Nếu Anh/Chị chọn "Không", vui lòng chuyển bộ câu hỏi đến đại diện phụ trách CPB tại đơn vị.
+            </div>
+          `;
+        }
+      } else if (q.type === 'checkbox') {
+        bodyHtml = renderCheckboxOptions(q.id, q.options, false);
+      } else if (q.type === 'fields') {
+        bodyHtml = `
+          <div class="fields-grid">
+            ${q.fields.map(function (f) {
+              const v = appState.answers[f.id] !== undefined ? appState.answers[f.id] : '';
+              return `
+                <div class="field-group">
+                  <label class="field-label" for="fld-${f.id}">${escapeHtml(f.label)}</label>
+                  <input type="number" id="fld-${f.id}" class="number-input" min="${f.min || 0}" step="1"
+                    value="${escapeHtml(v)}" placeholder="0"
+                    oninput="setTextAnswer('${f.id}', this.value)">
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'mortality') {
+        const noData = appState.answers['X8_nodata'] === true;
+        const rateVal = appState.answers['X8_rate'] !== undefined ? appState.answers['X8_rate'] : '';
+        bodyHtml = `
+          <div class="fields-grid">
+            <div class="field-group">
+              <label class="field-label" for="fld-X8-rate">Tỷ lệ tử vong chung năm 2025 (%)</label>
+              <input type="number" id="fld-X8-rate" class="number-input" min="0" max="100" step="0.1"
+                value="${escapeHtml(rateVal)}" placeholder="Ví dụ: 2.5" ${noData ? 'disabled' : ''}
+                oninput="setTextAnswer('X8_rate', this.value)">
+            </div>
+            <label class="option-row ${noData ? 'is-selected' : ''}" style="margin: 0;">
+              <input type="checkbox" ${noData ? 'checked' : ''} onchange="toggleMortalityNoData(this.checked)">
+              <span class="option-label">Không có dữ liệu thống kê / Không công bố</span>
+            </label>
+          </div>
+        `;
+      } else if (q.type === 'matrix') {
+        bodyHtml = `
+          <div class="matrix-scroll">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Nội dung thực hành</th>
+                  ${q.cols.map(function (c) { return `<th>${escapeHtml(c.label)}</th>`; }).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${q.rows.map(function (r) {
+                  const val = appState.answers[r.id] || '';
+                  return `
+                    <tr>
+                      <td>${escapeHtml(r.label)}</td>
+                      ${q.cols.map(function (c) {
+                        const checked = val === c.value;
+                        return `
+                          <td>
+                            <label class="matrix-radio-label" aria-label="${escapeHtml(r.label)} — ${escapeHtml(c.label)}">
+                              <input type="radio" name="mx-${r.id}" value="${escapeHtml(c.value)}" ${checked ? 'checked' : ''}
+                                onchange="setRadioAnswer('${r.id}', '${escapeHtml(c.value)}')">
+                            </label>
+                          </td>
+                        `;
+                      }).join('')}
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (q.type === 'compound') {
+        const archBox = q.archToggle ? `
+          <label class="option-row ${isArchNA ? 'is-selected' : ''}" style="background: var(--surface-container-low);">
+            <input type="checkbox" ${isArchNA ? 'checked' : ''} onchange="toggleArchNA(this.checked)">
+            <span class="option-label"><strong>Đơn vị KHÔNG phẫu thuật quai ĐMC</strong> (Không áp dụng toàn bộ Câu 5 — chuyển sang Câu 6)</span>
+          </label>
+        ` : '';
+
+        bodyHtml = archBox + `
+          <div class="subq-list">
+            ${q.parts.map(function (p) {
+              let inner = '';
+              if (p.type === 'text') {
+                const v = appState.answers[p.id] || '';
+                inner = `
+                  <label class="field-label" for="sub-${p.id}">${escapeHtml(p.label)}</label>
+                  <input type="text" id="sub-${p.id}" class="text-input" value="${escapeHtml(v)}"
+                    placeholder="${escapeHtml(p.placeholder || '')}" oninput="setTextAnswer('${p.id}', this.value)">
+                `;
+              } else if (p.type === 'number') {
+                const v = appState.answers[p.id] !== undefined ? appState.answers[p.id] : '';
+                inner = `
+                  <label class="field-label" for="sub-${p.id}">${escapeHtml(p.label)}</label>
+                  <input type="number" id="sub-${p.id}" class="number-input" min="${p.min || 0}" max="${p.max || 9999}"
+                    value="${escapeHtml(v)}" placeholder="${escapeHtml(p.placeholder || '')}" oninput="setTextAnswer('${p.id}', this.value)">
+                `;
+              } else if (p.type === 'radio') {
+                inner = `<p class="subq-title">${escapeHtml(p.label)}</p>` + renderRadioOptions(p.id, p.options, isArchNA);
+              } else if (p.type === 'checkbox') {
+                inner = `<p class="subq-title">${escapeHtml(p.label)}</p>` + renderCheckboxOptions(p.id, p.options, isArchNA);
+              }
+              return `<div class="subq-block">${inner}</div>`;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="q-card ${isAnswered ? 'is-answered' : ''} ${isArchNA ? 'is-na' : ''}" id="qcard-${q.id}">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="q-num">${escapeHtml(q.num)}</span>
+              ${q.ref ? `<span class="q-ref">${escapeHtml(q.ref)}</span>` : ''}
+              ${q.multi ? `<span class="q-multi-tag">Có thể chọn nhiều đáp án</span>` : ''}
+            </div>
+            ${isAnswered
+              ? `<span class="chip">${isArchNA ? 'Không áp dụng' : 'Đã trả lời'}</span>`
+              : `<span class="chip" data-status="warn">Chưa hoàn thành</span>`}
+          </div>
+          <p class="q-text">${escapeHtml(q.text)}</p>
+          ${q.note ? `<div class="q-note-box">${escapeHtml(q.note)}</div>` : ''}
+          ${bodyHtml}
+          <div class="q-footer">
+            <button type="button" class="link-btn" onclick="toggleQuestionNote('${q.id}')">
+              <span>${noteOpen ? 'Ẩn ghi chú mở rộng' : '+ Ghi chú đặc thù của đơn vị'}</span>
+            </button>
+            ${st.totalUnits > 1 ? `<span class="q-ref">${st.answeredUnits}/${st.totalUnits} tiểu mục</span>` : ''}
+          </div>
+          ${noteOpen ? `
+            <div class="field-group">
+              <label class="field-label" for="note-${q.id}">Ghi chú mở rộng / Giải trình thực tế tại đơn vị (tùy chọn)</label>
+              <textarea id="note-${q.id}" class="textarea-input" placeholder="Ghi chú thêm nếu thực hành tại đơn vị có điểm đặc thù..."
+                oninput="setQuestionNote('${q.id}', this.value)">${escapeHtml(noteVal)}</textarea>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderIntroSection() {
+      const qs = QUESTIONS.intro;
+      const letterText = `
+        <p><strong>Kính gửi: Quý Bác sĩ và Kỹ thuật viên Tuần hoàn ngoài cơ thể</strong> tại Các Bệnh viện và Trung tâm Tim mạch trên toàn quốc</p>
+        <p><em>V/v: Khảo sát Thực hành Tuần hoàn Ngoài cơ thể (CPB) theo Hướng dẫn EACTS/EACTAIC/EBCP năm 2024</em></p>
+        <p>Trong suốt 15 năm công tác trong lĩnh vực phẫu thuật tim hở và tuần hoàn ngoài cơ thể, nhờ sự hỗ trợ và tạo điều kiện từ các Anh/Chị và Quý đồng nghiệp, em đã có cơ hội tham dự nhiều ca phẫu thuật cũng như tham quan, học hỏi tại các Bệnh viện và Trung tâm tim mạch lớn trên cả nước.</p>
+        <p>Qua quá trình làm việc và trao đổi chuyên môn với các chuyên gia, bác sĩ trong khu vực, em nhận thấy quy trình thực hành tuần hoàn ngoài cơ thể giữa các cơ sở y tế hiện vẫn còn những điểm khác biệt nhất định. Trong khi đó, năm 2024, Hiệp hội Phẫu thuật Tim - Lồng ngực Châu Âu (EACTS) đã ban hành bản cập nhật Hướng dẫn (Guideline) thực hành lâm sàng dành riêng cho lĩnh vực tuần hoàn ngoài cơ thể trong phẫu thuật tim hở cho người lớn.</p>
+        <p>Với mong muốn có một công cụ đánh giá toàn diện và khách quan về tình hình thực hành chuyên môn hiện nay, nhóm nghiên cứu chúng em dự định tiến hành Khảo sát Thực hành Tuần hoàn Ngoài cơ thể (CPB) theo Hướng dẫn EACTS/EACTAIC/EBCP năm 2024 này nhằm mục tiêu: Đánh giá mức độ tương đồng giữa quy trình thực hành tại các cơ sở y tế trong nước so với Khuyến cáo của EACTS 2024.</p>
+        <p>Sau khi hoàn tất quá trình thu thập và phân tích dữ liệu, nhóm nghiên cứu xin phép gửi lại Quý Bác sĩ và Kỹ thuật viên các báo cáo tổng hợp chi tiết, bao gồm:</p>
+        <ul class="report-list">
+          <li><strong>Báo cáo đánh giá riêng cho từng đơn vị:</strong> So sánh mức độ tương đồng quy trình thực hành tại cơ sở của Quý vị với Hướng dẫn EACTS 2024.</li>
+          <li><strong>Báo cáo tổng hợp toàn hệ thống:</strong> Dữ liệu đối chiếu chung của cả nước so với Hướng dẫn (có phân tách theo nhóm đối tượng người lớn và trẻ em).</li>
+          <li><strong>Báo cáo phân tích theo khu vực/vùng miền:</strong> So sánh thực hành chuyên môn giữa các khu vực/vùng miền với mặt bằng chung của cả nước và với Hướng dẫn.</li>
+        </ul>
+        <p>Hiện tại, bộ câu hỏi đã được hoàn thiện dưới sự tư vấn, hỗ trợ chuyên môn của <strong>BS. Nguyễn Anh Bằng</strong> (Phụ trách bộ phận Tuần hoàn ngoài cơ thể, Viện Tim Thành phố Hồ Chí Minh) và chính thức bước vào giai đoạn triển khai khảo sát tại các bệnh viện trên toàn quốc.</p>
+        <p>Để khảo sát đạt được tính chính xác và có giá trị thực tiễn, em rất mong nhận được sự quan tâm, ủng hộ và tham gia nhiệt tình từ các Anh/Chị Bác sĩ và Kỹ thuật viên tuần hoàn ngoài cơ thể. Em xin trân trọng cảm ơn!</p>
+      `;
+
+      return `
+        <article class="intro-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3>Thư ngỏ từ Nhóm Nghiên cứu</h3>
+            <button type="button" class="btn btn-secondary" onclick="toggleLetter()">
+              <span>${appState.letterExpanded ? 'Thu gọn Thư ngỏ' : 'Đọc toàn văn Thư ngỏ'}</span>
+            </button>
+          </div>
+          <div class="letter-box">
+            <div class="letter-meta">
+              <span><strong>Nguyễn Kim Lân</strong> · Lannk.tsc@gmail.com · +84 977 156 919</span>
+              <span><em>Hà Nội, ngày 10 tháng 12 năm 2026</em></span>
+            </div>
+            ${appState.letterExpanded
+              ? letterText
+              : `<p style="margin:0;">Nhóm nghiên cứu (Nguyễn Kim Lân, tư vấn chuyên môn BS. Nguyễn Anh Bằng – Viện Tim TP.HCM) trân trọng mời Quý Bác sĩ và Kỹ thuật viên CPB tham gia khảo sát đánh giá mức độ tương đồng quy trình thực hành CPB với Hướng dẫn EACTS/EACTAIC/EBCP 2024. Sau khảo sát, đơn vị tham gia sẽ nhận 3 bộ báo cáo đối chiếu chuyên biệt (đơn vị, toàn hệ thống, và theo vùng miền).</p>`
+            }
+          </div>
+        </article>
+
+        <article class="intro-card">
+          <h3>I. Giới thiệu và Mục tiêu khảo sát</h3>
+          <ul class="report-list">
+            <li><strong>1. Mô tả bức tranh thực hành lâm sàng hiện tại</strong> về kỹ thuật tuần hoàn ngoài cơ thể (CPB) trong phẫu thuật tim người lớn tại các trung tâm tim mạch/khoa phẫu thuật tim.</li>
+            <li><strong>2. Đánh giá mức độ tương thích/đồng nhất</strong> giữa quy trình thực hành thường quy tại các đơn vị với các khuyến cáo cập nhật từ Hướng dẫn về Tuần hoàn ngoài cơ thể trong Phẫu thuật tim người lớn của EACTS/EACTAIC/EBCP năm 2024.</li>
+            <li><strong>3. Xác định các khó khăn, rào cản thực tế</strong> (về nhân lực, trang thiết bị, vật tư tiêu hao và quy trình kỹ thuật) trong quá trình triển khai các chuẩn mực thực hành tốt nhất, làm cơ sở khoa học cho việc đề xuất các giải pháp cải tiến chất lượng và đào tạo chuyên sâu.</li>
+          </ul>
+          <h3>II. Đối tượng tham gia khảo sát</h3>
+          <ul class="report-list">
+            <li><strong>Đối tượng khuyến nghị:</strong> Kỹ thuật viên/Bác sĩ vận hành máy tim phổi nhân tạo (Clinical Perfusionist), Bác sĩ Gây mê hồi sức tim mạch, Phẫu thuật viên tim mạch hoặc nhân viên y tế đang trực tiếp tham gia và nắm rõ quy trình thực hành CPB người lớn thường quy tại Trung tâm/Khoa.</li>
+            <li><strong>Quy mô đại diện:</strong> Mỗi Trung tâm/Khoa cử 01–02 đại diện có kinh nghiệm thực tế nhất để phản ánh khách quan hoạt động chung của đơn vị.</li>
+          </ul>
+        </article>
+
+        <article class="intro-card">
+          <h3>III. Cơ sở xây dựng và Lý do lựa chọn Khuyến cáo Class I &amp; Class IIa</h3>
+          <p style="margin:0;">Bộ câu hỏi được thiết kế bám sát hệ thống khuyến cáo trong Hướng dẫn thực hành lâm sàng của EACTS, EACTAIC và EBCP công bố năm 2024:</p>
+          <div class="class-grid">
+            <div class="class-box">
+              <strong>Khuyến cáo Class I (Nên làm / Cần thực hiện)</strong>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">Là những can thiệp, kỹ thuật hoặc quy trình đã có bằng chứng khoa học vững chắc và/hoặc sự đồng thuận lớn từ các chuyên gia, mang lại lợi ích vượt trội, hiệu quả và an toàn cho người bệnh (chuẩn mực an toàn và chất lượng cơ bản).</p>
+            </div>
+            <div class="class-box is-iia">
+              <strong>Khuyến cáo Class IIa (Nên cân nhắc thực hiện)</strong>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">Là những biện pháp mà bằng chứng khoa học trong y văn và ý kiến chuyên gia nghiêng về tính hữu ích và hiệu quả (thực hành tối ưu hóa nên ưu tiên triển khai khi điều kiện cho phép).</p>
+            </div>
+          </div>
+          <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">Việc giới hạn khảo sát trong Class I và Class IIa giúp bộ câu hỏi tập trung vào những thực hành có giá trị lâm sàng cao nhất, tránh dàn trải sang các biện pháp còn tranh cãi (Class IIb) hoặc không khuyến cáo (Class III), đồng thời tối ưu hóa thời gian trả lời.</p>
+          <h3>IV. Hướng dẫn trả lời câu hỏi và Cam kết bảo mật</h3>
+          <ul class="report-list">
+            <li><strong>Phản ánh đúng thực tế thường quy:</strong> Trả lời dựa trên thực hành đang diễn ra hằng ngày tại Trung tâm/Khoa, không trả lời theo hướng "lý tưởng". Không có câu trả lời "đúng" hay "sai".</li>
+            <li><strong>Cách thức chọn đáp án &amp; ghi chú mở rộng:</strong> Ở câu hỏi có ghi chú "Có thể chọn nhiều đáp án", có thể chọn nhiều mục song song. Nếu có điểm đặc thù, ghi chú vào mục "Khác" hoặc ô ghi chú mở rộng.</li>
+            <li><strong>Bảo mật thông tin:</strong> Tuyệt đối không nhập thông tin định danh cá nhân của người bệnh. Thông tin CBYT và Trung tâm/Khoa được mã hóa ẩn danh bằng Mã nghiên cứu (Survey ID) và chỉ phục vụ phân tích thống kê khoa học tổng hợp.</li>
+          </ul>
+        </article>
+
+        <div class="section-banner" style="border-left-color: var(--tertiary);">
+          <h2 class="section-title" style="font-size:1.15rem;">V. Xác nhận đủ điều kiện và Đồng thuận tham gia</h2>
+        </div>
+        <div class="question-list">
+          ${qs.map(renderQuestionCard).join('')}
+        </div>
+      `;
+    }
+
+    function renderSummarySection() {
+      const stats = getGlobalStats();
+      const evalSecs = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      // Build inline SVG bar chart with Vitals reference-range band (80–100%)
+      const svgW = 680;
+      const rowH = 42;
+      const padL = 210;
+      const padR = 56;
+      const padT = 34;
+      const chartW = svgW - padL - padR;
+      const svgH = padT + evalSecs.length * rowH + 28;
+      const bandX = padL + chartW * 0.8;
+      const bandW = chartW * 0.2;
+
+      const rowsSvg = evalSecs.map(function (id, idx) {
+        const sec = SURVEY_SECTIONS.find(function (s) { return s.id === id; });
+        const st = stats.bySection[id];
+        const y = padT + idx * rowH;
+        const pct = st.alignPct !== null ? st.alignPct : 0;
+        const barW = Math.max(0, Math.round((pct / 100) * chartW));
+        let barColor = 'var(--data-1)';
+        if (st.alignPct === null) barColor = 'var(--data-context)';
+        else if (pct >= 80) barColor = 'var(--tertiary)';
+        else if (pct < 60) barColor = 'var(--data-3)';
+
+        return `
+          <g>
+            <text x="${padL - 12}" y="${y + 20}" text-anchor="end" font-family="var(--font-label)" font-size="12.5" font-weight="600" fill="var(--on-surface)">${escapeHtml(sec.code)} · ${escapeHtml(sec.shortTitle)}</text>
+            <rect x="${padL}" y="${y + 8}" width="${chartW}" height="16" rx="3" fill="var(--surface-container-low)"></rect>
+            <rect x="${padL}" y="${y + 8}" width="${barW}" height="16" rx="3" fill="${barColor}"></rect>
+            <text x="${padL + chartW + 10}" y="${y + 20}" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--on-surface)">${st.alignPct !== null ? pct + '%' : '—'}</text>
+          </g>
+        `;
+      }).join('');
+
+      const chartSvg = `
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="max-width:740px; height:auto; display:block;" role="img" aria-label="Biểu đồ tỷ lệ tương đồng EACTS 2024 theo từng phần">
+          <rect x="${bandX}" y="${padT - 8}" width="${bandW}" height="${evalSecs.length * rowH + 8}" fill="var(--tertiary)" fill-opacity="0.12"></rect>
+          <line x1="${bandX}" y1="${padT - 8}" x2="${bandX}" y2="${padT + evalSecs.length * rowH}" stroke="var(--outline)" stroke-dasharray="4 3" stroke-width="1"></line>
+          <text x="${bandX + bandW / 2}" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">Vùng mục tiêu ≥ 80%</text>
+          <text x="${padL}" y="18" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">0%</text>
+          <text x="${padL + chartW * 0.5}" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">50%</text>
+          <text x="${padL + chartW}" y="18" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">100%</text>
+          ${rowsSvg}
+        </svg>
+      `;
+
+      const tableRows = SURVEY_SECTIONS.filter(function (s) { return s.id !== 'summary'; }).map(function (sec) {
+        const st = stats.bySection[sec.id];
+        const isEval = evalSecs.includes(sec.id);
+        let statusChip = '';
+        if (st.answered === st.total && st.total > 0) statusChip = `<span class="chip">Hoàn tất</span>`;
+        else if (st.answered > 0) statusChip = `<span class="chip" data-status="info">Đang làm</span>`;
+        else statusChip = `<span class="chip" data-status="warn">Chưa làm</span>`;
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(sec.code)}</strong> — ${escapeHtml(sec.shortTitle)}</td>
+            <td class="num">${st.answered} / ${st.total} (${st.pct}%)</td>
+            <td class="num">${isEval ? (st.alignPct !== null ? st.alignPct + '%' : '—') : 'Thông tin nền'}</td>
+            <td>${statusChip}</td>
+            <td><button type="button" class="link-btn" onclick="jumpToSection('${sec.id}')">Mở phần này</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      const missingHtml = stats.allMissing.length === 0
+        ? `<div class="q-note-box" style="border-left-color: var(--tertiary); background: color-mix(in srgb, var(--tertiary) 12%, var(--background)); color: var(--secondary);">Xuất sắc! Anh/Chị đã hoàn thành toàn bộ ${stats.total} mục câu hỏi của bộ khảo sát. Vui lòng xuất file CSV hoặc JSON để gửi lại Nhóm nghiên cứu.</div>`
+        : `
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Còn <strong>${stats.allMissing.length}</strong> câu hỏi có mục chưa hoàn thành. Nhấn vào từng thẻ để điền bổ sung nhanh:</p>
+          <div class="unanswered-chips">
+            ${stats.allMissing.slice(0, 48).map(function (m) {
+              return `<button type="button" class="jump-chip" onclick="jumpToQuestion('${m.secId}', '${m.qId}')">${escapeHtml(m.secId === 'intro' ? m.num : m.secId + '.' + m.num.replace('Câu ', ''))}</button>`;
+            }).join('')}
+            ${stats.allMissing.length > 48 ? `<span class="chip" data-status="info">+${stats.allMissing.length - 48} câu khác</span>` : ''}
+          </div>
+        `;
+
+      return `
+        <article class="chart-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <h3 style="margin:0; font-family:var(--font-headline); font-weight:700; font-size:1.12rem;">Mức độ tương đồng quy trình thực hành với Khuyến cáo EACTS/EACTAIC/EBCP 2024 theo từng phần</h3>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.88rem; color:var(--on-surface-variant);">Điểm tự đánh giá tính trên các tiêu chí Class I / Class IIa đã trả lời (Phù hợp hoàn toàn = 100%, Thực hiện chọn lọc/một phần = 50%, Chưa áp dụng = 0%).</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" onclick="exportCSV()">Xuất CSV (Excel)</button>
+              <button type="button" class="btn btn-secondary" onclick="exportJSON()">Xuất JSON</button>
+              <button type="button" class="btn btn-secondary" onclick="printSurvey()">In / Lưu PDF</button>
+            </div>
+          </div>
+          <div class="chart-container" style="min-height: 280px;">
+            ${chartSvg}
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3 style="margin:0; font-family:var(--font-headline); font-weight:700; font-size:1.08rem;">Bảng tổng hợp tiến độ &amp; tương đồng từng phần</h3>
+          <div class="matrix-scroll">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Phần khảo sát</th>
+                  <th>Tiến độ</th>
+                  <th>Tương đồng EACTS 2024</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3 style="margin:0; font-family:var(--font-headline); font-weight:700; font-size:1.08rem;">Rà soát các câu hỏi chưa trả lời</h3>
+          ${missingHtml}
+        </article>
+      `;
+    }
+
+    function renderActiveSection() {
+      const container = document.getElementById('survey-main-content');
+      if (!container) return;
+
+      const secIdx = SURVEY_SECTIONS.findIndex(function (s) { return s.id === appState.activeSection; });
+      const sec = SURVEY_SECTIONS[secIdx >= 0 ? secIdx : 0];
+      const prevSec = secIdx > 0 ? SURVEY_SECTIONS[secIdx - 1] : null;
+      const nextSec = secIdx < SURVEY_SECTIONS.length - 1 ? SURVEY_SECTIONS[secIdx + 1] : null;
+
+      let contentHtml = '';
+      if (sec.id === 'intro') {
+        contentHtml = renderIntroSection();
+      } else if (sec.id === 'summary') {
+        contentHtml = renderSummarySection();
+      } else {
+        const allQs = QUESTIONS[sec.id] || [];
+        const qs = appState.filterUnanswered
+          ? allQs.filter(function (q) {
+              const st = getUnitStatsForQuestion(q);
+              return st.answeredUnits < st.totalUnits;
+            })
+          : allQs;
+
+        contentHtml = qs.length > 0
+          ? `<div class="question-list">${qs.map(renderQuestionCard).join('')}</div>`
+          : `<div class="intro-card"><p style="margin:0; font-weight:600; color:var(--secondary);">Tất cả câu hỏi trong ${escapeHtml(sec.code)} đã được trả lời đầy đủ.</p><div><button type="button" class="btn btn-secondary" onclick="toggleFilterUnanswered(false)">Hiển thị lại toàn bộ câu hỏi</button></div></div>`;
+      }
+
+      const showFilter = (sec.id !== 'intro' && sec.id !== 'summary');
+      const secStats = (sec.id !== 'summary') ? getSectionStats(sec.id) : null;
+
+      container.innerHTML = `
+        <div class="section-banner">
+          <div class="section-banner-head">
+            <div>
+              <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+              <p class="section-subtitle">${escapeHtml(sec.subtitle)}</p>
+            </div>
+            ${secStats ? `<span class="chip" data-status="${secStats.answered === secStats.total ? '' : 'info'}">${secStats.answered}/${secStats.total} mục (${secStats.pct}%)</span>` : ''}
+          </div>
+          <p style="margin:0; font-size:0.94rem; color:var(--on-surface-variant);">${escapeHtml(sec.description)}</p>
+          ${showFilter ? `
+            <div class="filter-bar">
+              <label class="toggle-label">
+                <input type="checkbox" ${appState.filterUnanswered ? 'checked' : ''} onchange="toggleFilterUnanswered(this.checked)">
+                <span>Chỉ hiển thị câu hỏi chưa trả lời</span>
+              </label>
+              <span class="q-ref">Trả lời tự động lưu khi Anh/Chị chọn đáp án</span>
+            </div>
+          ` : ''}
+        </div>
+
+        ${contentHtml}
+
+        <div class="section-pager">
+          <div>
+            ${prevSec ? `<button type="button" class="btn btn-secondary" onclick="jumpToSection('${prevSec.id}')">← ${escapeHtml(prevSec.code)}: ${escapeHtml(prevSec.shortTitle)}</button>` : `<span></span>`}
+          </div>
+          <div>
+            ${nextSec ? `<button type="button" class="btn btn-primary" onclick="jumpToSection('${nextSec.id}')">${escapeHtml(nextSec.code)}: ${escapeHtml(nextSec.shortTitle)} →</button>` : `<span></span>`}
+          </div>
+        </div>
+      `;
+
+      updateKPIsAndNav();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS (Hoisted Function Declarations)
+    // =========================================================================
+    function jumpToSection(secId) {
+      appState.activeSection = secId;
+      renderActiveSection();
+      schedulePersist();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToQuestion(secId, qId) {
+      appState.activeSection = secId;
+      appState.filterUnanswered = false;
+      renderActiveSection();
+      schedulePersist();
+      setTimeout(function () {
+        const el = document.getElementById('qcard-' + qId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    function toggleLetter() {
+      appState.letterExpanded = !appState.letterExpanded;
+      renderActiveSection();
+      schedulePersist();
+    }
+
+    function toggleFilterUnanswered(checked) {
+      appState.filterUnanswered = Boolean(checked);
+      renderActiveSection();
+    }
+
+    function setRadioAnswer(key, value) {
+      appState.answers[key] = value;
+      renderActiveSection();
+      schedulePersist();
+    }
+
+    function toggleCheckboxAnswer(key, value, checked) {
+      const arr = Array.isArray(appState.answers[key]) ? appState.answers[key].slice() : [];
+      const idx = arr.indexOf(value);
+      if (checked && idx === -1) arr.push(value);
+      if (!checked && idx !== -1) arr.splice(idx, 1);
+      appState.answers[key] = arr;
+      renderActiveSection();
+      schedulePersist();
+    }
+
+    function setTextAnswer(key, value) {
+      appState.answers[key] = value;
+      updateKPIsAndNav();
+      schedulePersist();
+    }
+
+    function setOtherText(key, value) {
+      appState.otherTexts[key] = value;
+      schedulePersist();
+    }
+
+    function toggleMortalityNoData(checked) {
+      appState.answers['X8_nodata'] = Boolean(checked);
+      if (checked) appState.answers['X8_rate'] = '';
+      renderActiveSection();
+      schedulePersist();
+    }
+
+    function toggleArchNA(checked) {
+      appState.answers['F5_na'] = Boolean(checked);
+      renderActiveSection();
+      schedulePersist();
+    }
+
+    function toggleQuestionNote(qId) {
+      appState.openNotes[qId] = !appState.openNotes[qId];
+      renderActiveSection();
+    }
+
+    function setQuestionNote(qId, value) {
+      appState.notes[qId] = value;
+      schedulePersist();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('export-toast');
+      if (el) {
+        el.textContent = msg;
+        el.classList.add('is-visible');
+      }
+    }
+
+    function buildExportRows() {
+      const rows = [];
+      const secs = ['intro', 'X', 'A', 'B', 'C', 'D', 'E', 'F'];
+      secs.forEach(function (secId) {
+        const qs = QUESTIONS[secId] || [];
+        qs.forEach(function (q) {
+          const note = appState.notes[q.id] || '';
+          if (q.type === 'radio' || q.type === 'consent') {
+            const val = appState.answers[q.id] || '';
+            const opt = q.options.find(function (o) { return o.value === val; });
+            const label = opt ? opt.label : '';
+            const extra = appState.otherTexts[q.id] ? ` (${appState.otherTexts[q.id]})` : '';
+            const sign = q.type === 'consent' && appState.answers['V2_sign'] ? ` | Ký tên: ${appState.answers['V2_sign']}` : '';
+            rows.push({ section: secId, id: q.id, question: q.text, answer: (label + extra + sign).trim(), note: note });
+          } else if (q.type === 'checkbox') {
+            const arr = Array.isArray(appState.answers[q.id]) ? appState.answers[q.id] : [];
+            const labels = arr.map(function (v) {
+              const opt = q.options.find(function (o) { return o.value === v; });
+              return opt ? opt.label : v;
+            });
+            if (appState.otherTexts[q.id]) labels.push(`Khác: ${appState.otherTexts[q.id]}`);
+            rows.push({ section: secId, id: q.id, question: q.text, answer: labels.join('; '), note: note });
+          } else if (q.type === 'fields') {
+            q.fields.forEach(function (f) {
+              rows.push({ section: secId, id: f.id, question: `${q.text} — ${f.label}`, answer: appState.answers[f.id] !== undefined ? String(appState.answers[f.id]) : '', note: note });
+            });
+          } else if (q.type === 'mortality') {
+            const ans = appState.answers['X8_nodata'] ? `Không có dữ liệu thống kê / Không công bố` : (appState.answers['X8_rate'] ? `${appState.answers['X8_rate']}%` : '');
+            rows.push({ section: secId, id: q.id, question: q.text, answer: ans, note: note });
+          } else if (q.type === 'matrix') {
+            q.rows.forEach(function (r) {
+              const val = appState.answers[r.id] || '';
+              const col = q.cols.find(function (c) { return c.value === val; });
+              rows.push({ section: secId, id: r.id, question: `${q.text} — ${r.label}`, answer: col ? col.label : '', note: note });
+            });
+          } else if (q.type === 'compound') {
+            if (q.id === 'F5' && appState.answers['F5_na'] === true) {
+              rows.push({ section: secId, id: 'F5', question: q.text, answer: `Không áp dụng (Đơn vị không phẫu thuật quai ĐMC)`, note: note });
+              return;
+            }
+            q.parts.forEach(function (p) {
+              let ans = '';
+              if (p.type === 'text' || p.type === 'number') {
+                ans = appState.answers[p.id] !== undefined ? String(appState.answers[p.id]) : '';
+              } else if (p.type === 'radio') {
+                const val = appState.answers[p.id] || '';
+                const opt = p.options.find(function (o) { return o.value === val; });
+                ans = opt ? opt.label : '';
+                if (appState.otherTexts[p.id]) ans += ` (${appState.otherTexts[p.id]})`;
+              } else if (p.type === 'checkbox') {
+                const arr = Array.isArray(appState.answers[p.id]) ? appState.answers[p.id] : [];
+                const labels = arr.map(function (v) {
+                  const opt = p.options.find(function (o) { return o.value === v; });
+                  return opt ? opt.label : v;
+                });
+                if (appState.otherTexts[p.id]) labels.push(`Khác: ${appState.otherTexts[p.id]}`);
+                ans = labels.join('; ');
+              }
+              rows.push({ section: secId, id: p.id, question: p.label, answer: ans.trim(), note: note });
+            });
+          }
+        });
+      });
+      return rows;
+    }
+
+    function exportCSV() {
+      const rows = buildExportRows();
+      const csvEscape = function (s) {
+        const str = String(s || '').replace(/"/g, '""');
+        return `"${str}"`;
+      };
+      const header = ['Phần', 'Mã câu hỏi', 'Nội dung câu hỏi', 'Đáp án đã chọn', 'Ghi chú đơn vị'].map(csvEscape).join(',');
+      const lines = rows.map(function (r) {
+        return [r.section, r.id, r.question, r.answer, r.note].map(csvEscape).join(',');
+      });
+      const csvContent = '\uFEFF' + [header].concat(lines).join('\n');
+      const centerSlug = (appState.answers['X2_1'] || 'don_vi').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 32) || 'don_vi';
+      const filename = `khao_sat_CPB_EACTS2024_${centerSlug}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+        showToast(`Đã xuất file ${filename} thành công.`);
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Đã tải xuống ${filename}.`);
+      }
+    }
+
+    function exportJSON() {
+      const stats = getGlobalStats();
+      const payload = {
+        survey: 'CPB Practice & 2024 EACTS/EACTAIC/EBCP Guidelines Alignment',
+        exportedAt: new Date().toISOString(),
+        completionPercent: stats.pct,
+        overallAlignmentPercent: stats.alignPct,
+        answers: appState.answers,
+        otherTexts: appState.otherTexts,
+        notes: appState.notes,
+        detailedRows: buildExportRows()
+      };
+      const jsonContent = JSON.stringify(payload, null, 2);
+      const filename = `khao_sat_CPB_EACTS2024_backup.json`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: jsonContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+        showToast(`Đã sao lưu dữ liệu ra file ${filename}.`);
+      } else {
+        const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Đã tải xuống ${filename}.`);
+      }
+    }
+
+    function printSurvey() {
+      window.print();
+    }
+
+    function handleResetSurvey(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-danger-outline');
+        btn.classList.add('btn-danger-armed');
+        btn.innerHTML = `<span>Nhấn lại lần nữa để xóa hết</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.classList.add('btn-danger-outline');
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Làm lại khảo sát</span>`;
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+          }
+        }, 4500);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.classList.add('btn-danger-outline');
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Làm lại khảo sát</span>`;
+      appState = createDefaultState();
+      renderActiveSection();
+      persistStateNow();
+    }
+
+    // =========================================================================
+    // INIT & API SHIM LIFECYCLE
+    // =========================================================================
+    async function initSurveyApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(createDefaultState(), saved);
+          }
+        } catch (err) {
+          // Proceed with empty state cleanly
+        }
+      }
+
+      renderActiveSection();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initSurveyApp);
+  </script>
+</body>
+</html>
